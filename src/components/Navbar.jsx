@@ -3,10 +3,28 @@ import { useEffect, useRef, useState } from "react";
 const Navbar = () => {
   const [isMenuToggleActive, setisMenuToggleActive] = useState(false);
   const [isAnimatedLayerActive, setIsAnimatedLayerActive] = useState(false);
-  const [isDarkMode, setisDarkMode] = useState(localStorage.getItem("theme") ? (localStorage.getItem("theme") == "dark" ? true : false) : true);
+  const [isDarkMode, setisDarkMode] = useState(true);
+
   const hamburgerRef = useRef(null);
   const navigationLinks = useRef(null);
   const animatedLayer = useRef(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const theme = localStorage.getItem("theme");
+      if (theme) {
+        setisDarkMode(theme === "dark");
+        if (theme === "dark") {
+          document.body.classList.add("dark");
+        } else {
+          document.body.classList.remove("dark");
+        }
+      } else {
+        document.body.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+      }
+    }
+  }, []);
 
   const links = [
     {
@@ -28,13 +46,15 @@ const Navbar = () => {
   ];
 
   const handleCloseDrawer = () => {
-    if (window.innerWidth > 1024) {
+    if (typeof window !== "undefined" && window.innerWidth > 1024) {
       return;
     }
     setisMenuToggleActive(false);
     setIsAnimatedLayerActive(false);
-    navigationLinks.current.classList.add("close");
-    navigationLinks.current.classList.remove("open");
+    if (navigationLinks.current) {
+      navigationLinks.current.classList.add("close");
+      navigationLinks.current.classList.remove("open");
+    }
     setTimeout(() => {
       document.documentElement.dataset.smoothScroll = "true";
     }, 200);
@@ -45,11 +65,11 @@ const Navbar = () => {
     setisMenuToggleActive(!isMenuToggleActive);
 
     setTimeout(() => {
-      if (navigationLinks.current.classList.contains("open")) {
+      if (navigationLinks.current && navigationLinks.current.classList.contains("open")) {
         navigationLinks.current.classList.add("close");
         navigationLinks.current.classList.remove("open");
         document.documentElement.dataset.smoothScroll = "true";
-      } else {
+      } else if (navigationLinks.current) {
         navigationLinks.current.classList.remove("close");
         navigationLinks.current.classList.add("open");
         document.documentElement.dataset.smoothScroll = "false";
@@ -59,59 +79,47 @@ const Navbar = () => {
   };
 
   const handleDarkMode = () => {
-    // cek apakah ada key theme dilocalstorage
-    if (!localStorage.getItem("theme")) {
-      // jika tidak ada,
-      // buat key dan set default value menjadi dark,
-      // update state isDarkMode
-      // kemudian return
-      localStorage.setItem("theme", "dark");
-      setisDarkMode(true);
-      // handleDarkModeClass("dark");
-      return;
-    }
-
-    // jika ada
-    setisDarkMode(!isDarkMode);
-  };
-
-  // use effect dark mode
-  useEffect(() => {
-    if (isDarkMode) {
+    const newMode = !isDarkMode;
+    setisDarkMode(newMode);
+    if (newMode) {
       document.body.classList.add("dark");
       localStorage.setItem("theme", "dark");
     } else {
       document.body.classList.remove("dark");
       localStorage.setItem("theme", "light");
     }
-  }, [isDarkMode]);
+  };
 
   // saat komponen dimount
   useEffect(() => {
     const handleResize = () => {
       // cek lebar, apakah lebih besar dari 1024 (dekstop mode)
-      if (window.innerWidth > 1024) {
+      if (typeof window !== "undefined" && window.innerWidth > 1024) {
         // reset state dan class
         setIsAnimatedLayerActive(false);
         setisMenuToggleActive(false);
-        navigationLinks.current.classList.remove("open");
-        navigationLinks.current.classList.remove("close");
+        if (navigationLinks.current) {
+          navigationLinks.current.classList.remove("open");
+          navigationLinks.current.classList.remove("close");
+        }
       }
 
       // update localstorage
     };
 
-    window.addEventListener("resize", handleResize);
+    if (typeof window !== "undefined") {
+      window.addEventListener("resize", handleResize);
 
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
+      return () => {
+        window.removeEventListener("resize", handleResize);
+      };
+    }
   }, []);
 
   // saat layar berubah
 
   return (
-    <header className="fixed left-0 top-0 z-[999] w-full border-b bg-white/50 backdrop-blur-md dark:border-b-slate-100/10 dark:bg-[#0C0C0C]/50">
+    <header className="fixed left-0 top-0 z-[999] w-full border-b border-b-[#e5e7eb] bg-white/50 backdrop-blur-md dark:border-b-[#f1f5f91a] dark:bg-[#0C0C0C]/50">
       <div className="container-center-padding flex h-16 items-center justify-between">
         {/* 1 Child */}
         <a

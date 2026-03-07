@@ -332,7 +332,7 @@ const TechStack = () => {
         {stacks.map((stack) => (
           <div
             key={stack.label}
-            className="flex flex-col items-center justify-center gap-y-3 rounded-md border px-16 py-8 dark:border-slate-100/10"
+            className="flex flex-col items-center justify-center gap-y-3 rounded-md border border-[#e5e7eb] px-16 py-8 dark:border-[#f1f5f91a]"
             data-aos="zoom-in-up"
             data-aos-delay={100 * stack.id}
             data-aos-duration={1000}

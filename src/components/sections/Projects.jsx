@@ -135,7 +135,7 @@ const Projects = () => {
         {projects.map((project) => (
           <div
             key={project.name}
-            className="card flex flex-col overflow-hidden rounded-lg border dark:border-slate-100/10"
+            className="card flex flex-col overflow-hidden rounded-lg border border-[#e5e7eb] dark:border-[#f1f5f91a]"
             data-aos="fade-up"
             data-aos-duration="1000"
             data-aos-once="true"

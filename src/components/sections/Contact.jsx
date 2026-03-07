@@ -64,7 +64,7 @@ const Contact = () => {
             Name
           </label>
           <input
-            className="form-input rounded-md border bg-transparent px-4 py-2.5 dark:border-slate-100/10"
+            className="form-input rounded-md border border-[#e5e7eb] bg-transparent px-4 py-2.5 dark:border-[#f1f5f91a]"
             name="name"
             type="text"
             placeholder="Your username"
@@ -81,7 +81,7 @@ const Contact = () => {
             Email
           </label>
           <input
-            className="form-input rounded-md border bg-transparent px-4 py-2.5 dark:border-slate-100/10"
+            className="form-input rounded-md border border-[#e5e7eb] bg-transparent px-4 py-2.5 dark:border-[#f1f5f91a]"
             name="email"
             type="email"
             placeholder="Your email"
@@ -93,7 +93,7 @@ const Contact = () => {
         <div className="flex flex-col gap-y-2">
           <label htmlFor="message">Message</label>
           <textarea
-            className="form-input h-20 rounded-md border bg-transparent px-4 py-2.5 dark:border-slate-100/10"
+            className="form-input h-20 rounded-md border border-[#e5e7eb] bg-transparent px-4 py-2.5 dark:border-[#f1f5f91a]"
             name="message"
             id=""
             placeholder="Your message"
