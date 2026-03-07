@@ -15,11 +15,14 @@ const Navbar = () => {
       if (theme) {
         setisDarkMode(theme === "dark");
         if (theme === "dark") {
+          document.documentElement.classList.add("dark");
           document.body.classList.add("dark");
         } else {
+          document.documentElement.classList.remove("dark");
           document.body.classList.remove("dark");
         }
       } else {
+        document.documentElement.classList.add("dark");
         document.body.classList.add("dark");
         localStorage.setItem("theme", "dark");
       }
@@ -82,9 +85,11 @@ const Navbar = () => {
     const newMode = !isDarkMode;
     setisDarkMode(newMode);
     if (newMode) {
+      document.documentElement.classList.add("dark");
       document.body.classList.add("dark");
       localStorage.setItem("theme", "dark");
     } else {
+      document.documentElement.classList.remove("dark");
       document.body.classList.remove("dark");
       localStorage.setItem("theme", "light");
     }

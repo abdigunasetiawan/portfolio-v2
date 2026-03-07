@@ -25,7 +25,7 @@ import './globals.css';
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-smooth-scroll="true">
+    <html lang="en" data-smooth-scroll="true" suppressHydrationWarning>
       <head>
         {/* Google Fonts */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,8 +41,25 @@ export default function RootLayout({ children }) {
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
+
+        {/* Prevent Dark Mode FOUC */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var v = localStorage.getItem('theme');
+                  if (v === 'dark' || (!v && true)) {
+                    document.documentElement.classList.add('dark');
+                    document.body.classList.add('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
       </head>
-      <body className="font-geist font-medium text-blax-950 dark:bg-[#0C0C0C] dark:text-blax-200">
+      <body className="font-geist font-medium text-blax-950 dark:bg-[#0C0C0C] dark:text-blax-200" suppressHydrationWarning>
         <div id="root" className="overflow-x-hidden">
           {children}
         </div>
