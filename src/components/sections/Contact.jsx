@@ -25,18 +25,38 @@ const Contact = () => {
 
     const sendMail = async () => {
       setIsSending(true);
-      const email = await emailjs.sendForm(import.meta.env.VITE_EMAILJS_SERVICE_ID, import.meta.env.VITE_EMAILJS_TEMPLATE_ID, e.target, import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
-      if (email.status == 200) {
+      try {
+        const response = await emailjs.send(
+          process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+          process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+          {
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+          },
+          { 
+            publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY 
+          }
+        );
+
+        if (response.status === 200) {
+          setIsSending(false);
+          setIsSended(true);
+          setTimeout(() => {
+            setFormData({
+              name: "",
+              email: "",
+              message: "",
+            });
+            setIsSended(false);
+          }, 2000);
+        }
+      } catch (error) {
+        console.error("EmailJS Error:", error);
         setIsSending(false);
-        setIsSended(true);
-        setTimeout(() => {
-          setFormData({
-            name: "",
-            email: "",
-            message: "",
-          });
-          setIsSended(false);
-        }, 2000);
+        alert(
+          "Gagal mengirim pesan. Peringatan: jika Anda menggunakan ekstensi AdBlocker (seperti uBlock/Brave Shields), ekstensi tersebut seringkali memblokir server EmailJS. Cobalah untuk mematikannya sementara lalu kirim lagi."
+        );
       }
     };
     sendMail();

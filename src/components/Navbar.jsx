@@ -158,7 +158,7 @@ const Navbar = () => {
             className=""
             onClick={handleDarkMode}
           >
-            <button className="relative z-10 rounded-md border-2 border-blax-800 p-1">
+            <button className="relative z-10 rounded-full border-2 border-blax-800 p-1">
               {!isDarkMode && (
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
