@@ -58,6 +58,8 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abdigunasetiawan/css-layout-helper/index.css" />
+        <script src="https://cdn.jsdelivr.net/gh/abdigunasetiawan/css-layout-helper/index.js" defer></script>
       </head>
       <body className="font-geist font-medium text-blax-950 dark:bg-[#0C0C0C] dark:text-blax-200" suppressHydrationWarning>
         <div id="root" className="overflow-x-hidden">

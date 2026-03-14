@@ -339,7 +339,7 @@ const TechStack = () => {
             data-aos-once="true"
           >
             {stack.svg}
-            <h4 className="text-nowrap text-lg font-bold text-blax-800 dark:text-blax-200">{stack.label}</h4>
+            <h4 className="text-blax-800 dark:text-blax-200 text-lg font-bold text-nowrap">{stack.label}</h4>
           </div>
         ))}
       </div>

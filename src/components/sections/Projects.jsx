@@ -6,15 +6,64 @@ const Projects = () => {
       name: "Forum Programmer Kaputama",
       description: "Forum Programmer Kaputama is a landing page created for a campus organization, designed to showcase its vision, activities, and community initiatives. This project enhances front-end development skills by transforming complex UI/UX designs into a fully functional website using Tailwind CSS.",
       stacks: ["HTML", "CSS", "Javascript", "Tailwind CSS"],
-      image: "../images/projects/forum-programmer-kaputama.png",
+      image: "../images/projects/forum-programmer-kaputama-crop.png",
       link: {
-        github: "https://github.com/abdigunasetiawan/fpk",
+        github: "https://github.com/abdigunasetiawan/fpk-next",
         demo: "https://forumprogrammerkaputama.vercel.app/",
       },
     },
     {
+      name: "Magazza Gift",
+      description: "A simple promotional website created as a final group project for the Accounting Information Systems course. The site showcases a local MSME that sells flower bouquets and gift packages, built using HTML, CSS, JavaScript, Tailwind CSS, and React to present products in a clean and responsive interface.",
+      stacks: ["HTML", "CSS", "Javascript", "Tailwind CSS", "React"],
+      image: "../images/projects/magazza-gift-crop.png",
+      link: {
+        github: "https://github.com/abdigunasetiawan/umkm-magazza-gift",
+        demo: "https://buket-binjai.vercel.app/",
+      },
+    },
+    {
+      name: "Skin Expert",
+      description: "A full-stack expert system built as a final group project for the Expert Systems course. Skin Expert allows users to input symptoms and receive predictions of possible skin diseases using the Naive Bayes classification method.",
+      stacks: ["HTML", "CSS", "Javascript", "Tailwind CSS", "React", "Next JS", "Clerk", "Prisma", "Postgre SQL", "Neon"],
+      image: "../images/projects/sistem-pakar-kulit-crop.png",
+      link: {
+        github: "https://github.com/abdigunasetiawan/web-sistem-pakar",
+        demo: "https://sistem-pakar-estetika-kulit.vercel.app/",
+      },
+    },
+    {
+      name: "Falling Words",
+      description: "A simple web-based typing game created as a final project for the Hacktiv8 × IBM SkillsBuild program. Falling Words helps users improve focus and typing accuracy by typing words before they reach the bottom.",
+      stacks: ["HTML", "CSS", "Javascript", "Tailwind CSS", "React"],
+      image: "../images/projects/falling-words.png",
+      link: {
+        github: "https://github.com/abdigunasetiawan/falling-words",
+        demo: "https://falling-words-abdi.vercel.app/",
+      },
+    },
+    {
+      name: "JadwalKu",
+      description: "JadwalKu is a simple Android application developed as a final project for the Mobile Programming course. The app helps users organize and manage their study schedules to improve learning productivity.",
+      stacks: ["Java", "SQLite", "Material Design 2"],
+      image: "../images/projects/jadwalku.png",
+      link: {
+        github: "https://github.com/abdigunasetiawan/JadwalKu",
+        demo: "https://falling-words-abdi.vercel.app/",
+      },
+    },
+    {
+      name: "SPK Pemilihan Laptop",
+      description: "A decision support system website developed as a final project for the Decision Support Systems course. The platform helps users determine the best laptop option using the COPRAS method based on multiple evaluation criteria.",
+      stacks: ["HTML", "CSS", "Javascript", "Tailwind CSS", "PHP", "MySQL", "Flowbite"],
+      image: "../images/projects/spk-pemilihan-laptop-crop.png",
+      link: {
+        github: "https://github.com/abdigunasetiawan/",
+        demo: "https://abdi-dev.vercel.app",
+      },
+    },
+    {
       name: "Dressly",
-      // description: "Dressly is a web project designed to sharpen front-end development skills, particularly in transforming UI/UX designs into fully functional websites. This project focuses on mastering Tailwind CSS for efficient styling and handling complex layouts to create a seamless user experience.",
       description: "Dressly is a web project designed to enhance front-end development skills by transforming UI/UX designs into fully functional and interactive websites. This project focuses on mastering Tailwind CSS for efficient styling and responsive layouts while integrating smooth animations to create a dynamic and engaging user experience.",
       stacks: ["HTML", "CSS", "Javascript", "Tailwind CSS"],
       image: "../images/projects/dressly.png",
@@ -84,6 +133,9 @@ const Projects = () => {
       cardDescriptions.forEach((card) => {
         card.style.height = `auto`;
       });
+      cardStacks.forEach((stack) => {
+        stack.style.height = `auto`;
+      });
       return;
     }
 
@@ -151,17 +203,17 @@ const Projects = () => {
                 alt=""
               />
             </a>
-            <div className="flex-2 flex flex-col gap-y-3 p-4">
+            <div className="flex flex-2 flex-col gap-y-3 p-4">
               <div className="body">
-                <h3 className="text-lg font-bold text-blax-950 dark:text-blax-100">{project.name}</h3>
+                <h3 className="text-blax-950 dark:text-blax-100 text-lg font-bold">{project.name}</h3>
                 <p className="card-description text-blax-700 dark:text-blax-300">{project.description}</p>
               </div>
               <div className="mt-auto">
-                <div className="card-stacks flex flex-wrap items-end gap-2 md:h-16">
+                <div className="card-stacks flex flex-wrap content-start items-start gap-2">
                   {project.stacks.map((stack) => (
                     <span
                       key={stack}
-                      className="rounded-md bg-blax-100 p-1 text-sm text-blax-950 dark:bg-blax-950 dark:text-blax-100"
+                      className="bg-blax-100 text-blax-950 dark:bg-blax-950 dark:text-blax-100 rounded-md p-1 text-sm"
                     >
                       {stack}
                     </span>
@@ -183,7 +235,7 @@ const Projects = () => {
                       <g id="github">
                         <g id="github_2">
                           <path
-                            className="fill-[#161614] dark:fill-blax-100"
+                            className="dark:fill-blax-100 fill-[#161614]"
                             id="Vector"
                             d="M50 1.00049C22.3892 1.00049 -0.000244141 23.386 -0.000244141 51.0007C-0.000244141 73.0924 14.3263 91.8345 34.1931 98.4461C36.6918 98.9088 37.6094 97.3614 37.6094 96.0406C37.6094 94.8485 37.5627 90.9095 37.5416 86.7316C23.6311 89.7562 20.6959 80.8322 20.6959 80.8322C18.4215 75.0528 15.1443 73.5163 15.1443 73.5163C10.608 70.4129 15.4863 70.4765 15.4863 70.4765C20.5073 70.8294 23.1511 75.6292 23.1511 75.6292C27.6105 83.2733 34.8479 81.0631 37.7012 79.7859C38.1498 76.5539 39.4458 74.3485 40.8756 73.0999C29.7701 71.8352 18.0952 67.5479 18.0952 48.3894C18.0952 42.9308 20.0485 38.4701 23.2472 34.9687C22.728 33.7091 21.0167 28.6238 23.7315 21.7366C23.7315 21.7366 27.9301 20.3927 37.4851 26.8619C41.4732 25.7537 45.7507 25.1985 50 25.1796C54.2492 25.1985 58.5298 25.7537 62.5258 26.8619C72.0694 20.3927 76.2622 21.7366 76.2622 21.7366C78.9836 28.6238 77.2715 33.7091 76.7523 34.9687C79.9581 38.4701 81.898 42.9304 81.898 48.3894C81.898 67.5934 70.2012 71.8223 59.0675 73.0599C60.8607 74.6116 62.4587 77.6546 62.4587 82.3192C62.4587 89.0091 62.4007 94.3936 62.4007 96.0406C62.4007 97.3712 63.3007 98.9304 65.8355 98.4394C85.6912 91.8204 99.9998 73.085 99.9998 51.0007C99.9998 23.386 77.6135 1.00049 50 1.00049Z"
                           />
