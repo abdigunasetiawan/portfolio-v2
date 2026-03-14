@@ -18,6 +18,7 @@
   --breakpoint-2xl: 1440px;
 
   --animate-scale: scale 3s infinite;
+  --animate-marquee: marquee 30s linear infinite;
 
   @keyframes scale {
     0% {
@@ -34,6 +35,16 @@
 
     100% {
       transform: scale(1);
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+
+    100% {
+      transform: translateX(-50%);
     }
   }
 }
