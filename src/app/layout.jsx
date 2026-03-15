@@ -49,9 +49,10 @@ export default function RootLayout({ children }) {
               (function() {
                 try {
                   var v = localStorage.getItem('theme');
-                  if (v === 'dark' || (!v && true)) {
+                  if (v === 'dark' || !v) {
                     document.documentElement.classList.add('dark');
-                    document.body.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
                   }
                 } catch (e) {}
               })();

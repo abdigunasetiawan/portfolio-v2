@@ -265,7 +265,7 @@ section#hero .cta--resume:active {
   animation: fadeOutDown 200ms forwards ease-in-out;
 }
 
-body.dark #navigationLinks.open {
+.dark #navigationLinks.open {
   background-color: transparent;
 }
 
