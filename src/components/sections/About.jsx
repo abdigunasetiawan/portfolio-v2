@@ -157,7 +157,7 @@ const About = () => {
         >
           <img
             className="pointer-events-none h-full w-full select-none"
-            src="images/abdi/about.png"
+            src="images/abdi/abdi.png"
             alt=""
           />
         </div>
@@ -171,7 +171,7 @@ const About = () => {
           {/* _Blob Decoration */}
 
           <p
-            className="max-w-xl text-balance text-center md:max-w-md md:text-left"
+            className="max-w-xl text-center text-balance md:max-w-md md:text-left"
             data-aos="fade-left"
             data-aos-duration="1000"
             data-aos-once="true"
@@ -179,7 +179,7 @@ const About = () => {
             Hi, I'm Abdi Guna Setiawan, a 20-year-old Information Systems student at STMIK Kaputama. As a passionate self-taught programmer, I have dedicated myself to continuous learning and improving my skills in web development. I specialize in front-end technologies, crafting user-friendly and interactive web applications. Currently based in Binjai, Indonesia, I am always eager to collaborate and build meaningful digital experiences
           </p>
           <div className="mt-4">
-            <h3 className="text-center text-lg font-bold md:text-left">My Social Links</h3>
+            <h3 className="text-center text-lg font-bold md:text-left">Connect With Me</h3>
             <div className="mt-1 flex justify-center gap-x-3 md:justify-start">
               {socialLinks.map((link) => (
                 <a
