@@ -15,7 +15,7 @@ const Hero = () => {
         <h1 className="text-5xl font-extrabold md:text-6xl">
           Hello 👋 <span className="block text-6xl md:text-7xl">I'm Abdi</span>
         </h1>
-        <p className="lg:text-balancetext-blax-50 dark:text-blax-100 mt-2 md:max-w-sm lg:max-w-lg">A Front-End Developer who loves crafting stunning, user-friendly websites that bring ideas to life.</p>
+        <p className="lg:text-balancetext-blax-50 dark:text-blax-100 mt-2 md:max-w-sm lg:max-w-lg">A Front-End Web Developer based in Medan who loves crafting stunning, user-friendly websites that bring ideas to life.</p>
         <div className="mt-4 flex gap-x-3">
           <button
             className="bg-blax-950 text-blax-50 dark:text-blax-100 flex shrink-0 items-center gap-x-3 rounded-lg px-6 py-4 font-medium transition-transform duration-100 active:scale-95 active:transition-transform active:duration-100"

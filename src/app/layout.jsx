@@ -1,22 +1,26 @@
 export const metadata = {
-  title: "Abdi Dev",
-  description: "Abdi Guna Setiawan's Portfolio Website | Frontend Web Developer",
+  title: "Abdi Guna Setiawan | Frontend Web Developer Medan & Binjai",
+  description: "Website Portfolio Abdi Guna Setiawan, seorang Frontend Web Developer profesional di Medan dan Binjai. Spesialis dalam React, Next.js, dan UI/UX modern.",
+  keywords: ["Frontend Developer Medan", "Web Developer Medan", "Frontend Developer Binjai", "Web Developer Binjai", "Abdi Guna Setiawan", "Next.js Developer Indonesia", "React Developer Medan"],
   openGraph: {
     type: "website",
     url: "https://abdi-dev.vercel.app/",
-    title: "Abdi Dev",
-    description: "Abdi Guna Setiawan's Portfolio Website | Frontend Web Developer",
+    title: "Abdi Guna Setiawan | Frontend Web Developer Medan & Binjai",
+    description: "Website Portfolio Abdi Guna Setiawan, seorang Frontend Web Developer profesional di Medan dan Binjai. Spesialis dalam React, Next.js, dan UI/UX modern.",
     images: [
       {
         url: "https://abdi-dev.vercel.app/meta-bg.png",
+        width: 1200,
+        height: 630,
+        alt: "Abdi Guna Setiawan Portfolio Preview",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     url: "https://abdi-dev.vercel.app/",
-    title: "Abdi Dev",
-    description: "Abdi Guna Setiawan's Portfolio Website | Frontend Web Developer",
+    title: "Abdi Guna Setiawan | Frontend Web Developer Medan & Binjai",
+    description: "Website Portfolio Abdi Guna Setiawan, seorang Frontend Web Developer profesional di Medan dan Binjai. Spesialis dalam React, Next.js, dan UI/UX modern.",
     images: ["https://abdi-dev.vercel.app/meta-bg.png"],
   },
 };

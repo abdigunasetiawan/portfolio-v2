@@ -176,7 +176,7 @@ const About = () => {
             data-aos-duration="1000"
             data-aos-once="true"
           >
-            Hi, I'm Abdi Guna Setiawan, a 20-year-old Information Systems student at STMIK Kaputama. As a passionate self-taught programmer, I have dedicated myself to continuous learning and improving my skills in web development. I specialize in front-end technologies, crafting user-friendly and interactive web applications. Currently based in Binjai, Indonesia, I am always eager to collaborate and build meaningful digital experiences
+            Hi, I'm Abdi Guna Setiawan, an Information Systems student and passionate Frontend Developer based in Medan, Indonesia. As a self-taught programmer, I focus on crafting high-performance, interactive, and user-centric web applications. I am dedicated to continuous learning and always looking for opportunities to collaborate on building innovative digital solutions.
           </p>
           <div className="mt-4">
             <h3 className="text-center text-lg font-bold md:text-left">Connect With Me</h3>
