@@ -147,7 +147,14 @@ const About = () => {
       id="about"
       className="container-center-padding py-16"
     >
-      <h2 className="text-center text-4xl font-extrabold">About Me</h2>
+      <h2
+        className="text-center text-4xl font-extrabold"
+        data-aos="fade-up"
+        data-aos-duration="1000"
+        data-aos-once="true"
+      >
+        About Me
+      </h2>
       <div className="mt-8 flex flex-col items-center justify-center gap-y-4 md:flex-row md:gap-x-8 lg:gap-x-16 xl:gap-x-32">
         <div
           className="w-40 md:w-56 lg:w-72"
