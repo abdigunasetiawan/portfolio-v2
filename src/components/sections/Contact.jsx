@@ -1,4 +1,3 @@
-import emailjs from "@emailjs/browser";
 import { useRef, useState } from "react";
 import Lootie from "lottie-react";
 
@@ -8,10 +7,13 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    subject: "",
     message: "",
+    honeypot: "", // Bot trap
   });
   const [isSending, setIsSending] = useState(false);
-  const [isSended, setIsSended] = useState(null);
+  const [isSent, setIsSent] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const formRef = useRef(null);
 
@@ -24,39 +26,52 @@ const Contact = () => {
     e.preventDefault();
 
     const sendMail = async () => {
-      setIsSending(true);
-      try {
-        const response = await emailjs.send(
-          process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-          process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-          {
-            name: formData.name,
-            email: formData.email,
-            message: formData.message,
-          },
-          { 
-            publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY 
-          }
-        );
+      // Basic Honeypot Validation
+      if (formData.honeypot) {
+        console.warn("Honeypot filled, ignoring request.");
+        return;
+      }
 
-        if (response.status === 200) {
+      setIsSending(true);
+      setErrorMsg("");
+
+      // Trim data before sending
+      const cleanData = {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: formData.subject.trim(),
+        message: formData.message.trim(),
+      };
+
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(cleanData),
+        });
+
+        if (response.ok) {
           setIsSending(false);
-          setIsSended(true);
+          setIsSent(true);
           setTimeout(() => {
             setFormData({
               name: "",
               email: "",
+              subject: "",
               message: "",
+              honeypot: "",
             });
-            setIsSended(false);
-          }, 2000);
+            setIsSent(false);
+          }, 4000);
+        } else {
+          throw new Error("Failed to send email");
         }
       } catch (error) {
-        console.error("EmailJS Error:", error);
+        console.error("Resend Error:", error);
         setIsSending(false);
-        alert(
-          "Gagal mengirim pesan. Peringatan: jika Anda menggunakan ekstensi AdBlocker (seperti uBlock/Brave Shields), ekstensi tersebut seringkali memblokir server EmailJS. Cobalah untuk mematikannya sementara lalu kirim lagi."
-        );
+        setErrorMsg("Failed to send the message. Please try again later.");
       }
     };
     sendMail();
@@ -111,6 +126,23 @@ const Contact = () => {
           />
         </div>
         <div className="flex flex-col gap-y-2">
+          <label
+            className="font-semibold"
+            htmlFor="subject"
+          >
+            Subject
+          </label>
+          <input
+            className="form-input rounded-md border border-[#e5e7eb] bg-transparent px-4 py-2.5 dark:border-[#f1f5f91a]"
+            name="subject"
+            type="text"
+            placeholder="Your subject"
+            required
+            value={formData.subject}
+            onChange={(e) => handleChange(e)}
+          />
+        </div>
+        <div className="flex flex-col gap-y-2">
           <label htmlFor="message">Message</label>
           <textarea
             className="form-input h-20 rounded-md border border-[#e5e7eb] bg-transparent px-4 py-2.5 dark:border-[#f1f5f91a]"
@@ -122,12 +154,27 @@ const Contact = () => {
             onChange={(e) => handleChange(e)}
           ></textarea>
         </div>
+
+        {/* Honeypot field - hidden from users */}
+        <div className="hidden">
+          <label htmlFor="honeypot">Do not fill this if you are human</label>
+          <input
+            id="honeypot"
+            name="honeypot"
+            type="text"
+            value={formData.honeypot}
+            onChange={handleChange}
+            tabIndex="-1"
+            autoComplete="off"
+          />
+        </div>
+
         <button
-          className="mt-2 flex items-center justify-center gap-x-3 rounded-lg bg-blax-950 px-4 py-4 text-blax-50 dark:text-blax-100"
+          className="bg-blax-950 text-blax-50 dark:text-blax-100 mt-2 flex items-center justify-center gap-x-3 rounded-lg px-4 py-4"
           type="submit"
           disabled={isSending}
         >
-          {!isSending && !isSended && (
+          {!isSending && !isSent && (
             <>
               <span>Send Message</span>
               <svg
@@ -152,7 +199,7 @@ const Contact = () => {
               </svg>
             </>
           )}
-          {isSending && !isSended && (
+          {isSending && !isSent && (
             <>
               <span>Sending Your Message</span>
               <Lootie
@@ -162,9 +209,9 @@ const Contact = () => {
               ></Lootie>
             </>
           )}
-          {isSended && (
+          {isSent && (
             <>
-              <span>Message Sended</span>
+              <span>Message Sent</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width={24}
@@ -188,6 +235,7 @@ const Contact = () => {
             </>
           )}
         </button>
+        {errorMsg && <p className="mt-2 text-center text-sm font-medium text-red-500">{errorMsg}</p>}
       </form>
     </section>
   );
