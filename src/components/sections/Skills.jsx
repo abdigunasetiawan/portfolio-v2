@@ -669,7 +669,7 @@ const Skills = () => {
                 className="group border-blax-100 dark:border-blax-800 dark:bg-blax-950/50 hover:border-blax-300 dark:hover:border-blax-600 flex cursor-default flex-row items-center justify-center gap-x-3 rounded-full border bg-white/50 px-5 py-2.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
               >
                 <div className="shrink-0 transition-transform duration-300 group-hover:scale-110">{skill.svg}</div>
-                <h4 className="text-blax-800 dark:text-blax-200 text-base font-semibold whitespace-nowrap">{skill.label}</h4>
+                <h3 className="text-blax-800 dark:text-blax-200 text-base font-semibold whitespace-nowrap">{skill.label}</h3>
               </div>
             ))}
           </ParallaxText>
@@ -682,7 +682,7 @@ const Skills = () => {
                 className="group border-blax-100 dark:border-blax-800 dark:bg-blax-950/50 hover:border-blax-300 dark:hover:border-blax-600 flex cursor-default flex-row items-center justify-center gap-x-3 rounded-full border bg-white/50 px-5 py-2.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
               >
                 <div className="shrink-0 transition-transform duration-300 group-hover:scale-110">{skill.svg}</div>
-                <h4 className="text-blax-800 dark:text-blax-200 text-base font-semibold whitespace-nowrap">{skill.label}</h4>
+                <h3 className="text-blax-800 dark:text-blax-200 text-base font-semibold whitespace-nowrap">{skill.label}</h3>
               </div>
             ))}
           </ParallaxText>

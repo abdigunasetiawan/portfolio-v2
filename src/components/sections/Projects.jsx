@@ -285,7 +285,7 @@ const Projects = ({ limit, showFilter = false }) => {
         </div>
       ) : (
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {displayedProjects.map((project) => (
+          {displayedProjects.map((project, index) => (
             <div
               key={project.name}
               className="card flex flex-col overflow-hidden rounded-lg border border-[#e5e7eb] dark:border-[#f1f5f91a]"
@@ -298,6 +298,7 @@ const Projects = ({ limit, showFilter = false }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="image block aspect-video flex-1"
+                aria-label={`View preview of ${project.name}`}
               >
                 <div className="relative h-full w-full">
                   <Image
@@ -305,6 +306,7 @@ const Projects = ({ limit, showFilter = false }) => {
                     src={project.image}
                     alt={`Preview of ${project.name} project`}
                     fill
+                    priority={index < 2}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
                 </div>

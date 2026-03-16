@@ -22,6 +22,12 @@ export const metadata = {
 };
 
 import "./globals.css";
+import { Geist } from "next/font/google";
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+});
 
 export default function RootLayout({ children }) {
   return (
@@ -31,20 +37,7 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        {/* Google Fonts */}
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
-          rel="stylesheet"
-        />
+        {/* Google Fonts (Loaded via next/font/google) */}
 
         {/* Favicon */}
         <link
@@ -91,17 +84,9 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/abdigunasetiawan/css-layout-helper/index.css"
-        />
-        <script
-          src="https://cdn.jsdelivr.net/gh/abdigunasetiawan/css-layout-helper/index.js"
-          defer
-        ></script>
       </head>
       <body
-        className="font-geist text-blax-950 dark:text-blax-200 font-medium dark:bg-[#0a0a0a]"
+        className={`${geist.variable} font-geist text-blax-950 dark:text-blax-200 font-medium dark:bg-[#0a0a0a]`}
         suppressHydrationWarning
       >
         <div

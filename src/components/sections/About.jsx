@@ -158,9 +158,7 @@ const About = () => {
           <img
             className="pointer-events-none h-full w-full select-none"
             src="images/abdi/abdi.png"
-            // src="images/abdi/abdi3.jpeg"
-            // src="images/abdi/abdi4.jpeg"
-            alt=""
+            alt="Portrait of Abdi Guna Setiawan"
           />
         </div>
         <div className="relative">
@@ -188,7 +186,8 @@ const About = () => {
                   key={link.label}
                   href={link.href}
                   target="_blank"
-                  label={link.label}
+                  rel="noopener noreferrer"
+                  aria-label={link.label}
                   data-aos="fade-up"
                   data-aos-delay={50 * link.id}
                   data-aos-duration={1000}

@@ -24,11 +24,13 @@ export default function Home() {
   return (
     <ReactLenis root>
       <Navbar />
-      <Hero />
-      <About />
-      <TechStack />
-      <Projects limit={6} />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <TechStack />
+        <Projects limit={6} />
+        <Contact />
+      </main>
       <Footer />
       <Cursor />
       <Analytics />
