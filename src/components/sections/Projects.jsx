@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { projects } from "@/data/projects";
+import projects from "@/data/projects.json";
 
 const Projects = ({ limit, showFilter = false }) => {
   const [filterCategory, setFilterCategory] = useState("All");
