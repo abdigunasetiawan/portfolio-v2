@@ -23,6 +23,9 @@ export const metadata = {
     description: "Website Portfolio Abdi Guna Setiawan, seorang Frontend Web Developer profesional di Medan dan Binjai. Spesialis dalam React, Next.js, dan UI/UX modern.",
     images: ["https://abdi-dev.vercel.app/meta-bg.png"],
   },
+  verification: {
+    google: "lp0j-kJDrPDEHKehxKcbNIPWXLkVJUyU4bSLHDrUOCw",
+  },
 };
 
 import "./globals.css";
