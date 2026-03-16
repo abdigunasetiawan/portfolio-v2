@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { projects } from "@/data/projects";
 
 const Projects = ({ limit, showFilter = false }) => {
@@ -295,13 +296,18 @@ const Projects = ({ limit, showFilter = false }) => {
               <a
                 href={project.link.demo || "#"}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="image block aspect-video flex-1"
               >
-                <img
-                  className="h-full w-full object-cover"
-                  src={project.image}
-                  alt=""
-                />
+                <div className="relative h-full w-full">
+                  <Image
+                    className="object-cover"
+                    src={project.image}
+                    alt={`Preview of ${project.name} project`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  />
+                </div>
               </a>
               <div className="flex flex-2 flex-col gap-y-3 p-4">
                 <div className="body">
@@ -324,6 +330,7 @@ const Projects = ({ limit, showFilter = false }) => {
                       className="flex items-center gap-x-1"
                       href={project.link.github || "https://github.com/abdigunasetiawan"}
                       target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <svg
                         width="24"
@@ -354,6 +361,7 @@ const Projects = ({ limit, showFilter = false }) => {
                       className="flex items-center gap-x-1"
                       href={project.link.demo || "#"}
                       target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"

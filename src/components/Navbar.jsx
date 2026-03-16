@@ -159,7 +159,10 @@ const Navbar = () => {
             className=""
             onClick={handleDarkMode}
           >
-            <button className="border-blax-800 relative z-10 rounded-md lg:rounded-full border-2 p-1">
+            <button 
+              className="border-blax-800 relative z-10 rounded-md lg:rounded-full border-2 p-1"
+              aria-label="Toggle Dark Mode"
+            >
               {!isDarkMode && (
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -211,7 +214,10 @@ const Navbar = () => {
             ref={hamburgerRef}
             onClick={handleMenuToggle}
           >
-            <button className="border-blax-800 relative z-10 rounded-md border-2 p-1">
+            <button 
+              className="border-blax-800 relative z-10 rounded-md border-2 p-1"
+              aria-label="Toggle Mobile Menu"
+            >
               {!isMenuToggleActive && (
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
