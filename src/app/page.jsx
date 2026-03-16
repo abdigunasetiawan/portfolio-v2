@@ -27,7 +27,7 @@ export default function Home() {
       <Hero />
       <About />
       <TechStack />
-      <Projects />
+      <Projects limit={6} />
       <Contact />
       <Footer />
       <Cursor />

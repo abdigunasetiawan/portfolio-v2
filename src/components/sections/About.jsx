@@ -158,6 +158,8 @@ const About = () => {
           <img
             className="pointer-events-none h-full w-full select-none"
             src="images/abdi/abdi.png"
+            // src="images/abdi/abdi3.jpeg"
+            // src="images/abdi/abdi4.jpeg"
             alt=""
           />
         </div>

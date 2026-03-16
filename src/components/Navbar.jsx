@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const Navbar = () => {
   const [isMenuToggleActive, setisMenuToggleActive] = useState(false);
@@ -29,19 +30,19 @@ const Navbar = () => {
   const links = [
     {
       label: "about",
-      href: "#about",
+      href: "/#about",
     },
     {
       label: "skills",
-      href: "#skills",
+      href: "/#skills",
     },
     {
       label: "projects",
-      href: "#projects",
+      href: "/projects",
     },
     {
       label: "contact",
-      href: "#contact ",
+      href: "/#contact",
     },
   ];
 
@@ -119,18 +120,18 @@ const Navbar = () => {
   // saat layar berubah
 
   return (
-    <header className="fixed left-0 top-0 z-[999] w-full border-b border-b-[#e5e7eb] bg-white/50 backdrop-blur-md dark:border-b-[#f1f5f91a] dark:bg-[#0C0C0C]/50">
+    <header className="fixed top-0 left-0 z-999 w-full border-b border-b-[#e5e7eb] bg-white/50 backdrop-blur-md dark:border-b-[#f1f5f91a] dark:bg-[#0a0a0a]/50">
       <div className="container-center-padding flex h-16 items-center justify-between">
         {/* 1 Child */}
-        <a
-          className="relative z-10 text-2xl font-bold dark:text-blax-200"
-          href=""
+        <Link
+          className="dark:text-blax-200 relative z-10 text-2xl font-bold"
+          href="/"
         >
           abdi.dev
-        </a>
+        </Link>
         {/* Child dissapear */}
         <div
-          className={`${isAnimatedLayerActive ? "active" : ""} bg-white dark:bg-blax-950`}
+          className={`${isAnimatedLayerActive ? "active" : ""} dark:bg-blax-950 bg-white`}
           ref={animatedLayer}
           id="animatedLayer"
         ></div>
@@ -138,17 +139,17 @@ const Navbar = () => {
           <ul
             id="navigationLinks"
             ref={navigationLinks}
-            className="absolute left-0 top-0 h-screen w-full flex-col items-center justify-center gap-y-12 p-4 lg:gap-x-6"
+            className="absolute top-0 left-0 h-screen w-full flex-col items-center justify-center gap-y-12 p-4 lg:gap-x-6"
           >
             {links.map((link) => (
               <li key={link.label}>
-                <a
-                  className="link-item text-2xl font-medium text-blax-900 lg:text-base dark:text-blax-200"
+                <Link
+                  className="link-item text-blax-900 dark:text-blax-200 text-2xl font-medium lg:text-base"
                   href={link.href}
                   onClick={handleCloseDrawer}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -158,7 +159,7 @@ const Navbar = () => {
             className=""
             onClick={handleDarkMode}
           >
-            <button className="relative z-10 rounded-full border-2 border-blax-800 p-1">
+            <button className="border-blax-800 relative z-10 rounded-md lg:rounded-full border-2 p-1">
               {!isDarkMode && (
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -210,7 +211,7 @@ const Navbar = () => {
             ref={hamburgerRef}
             onClick={handleMenuToggle}
           >
-            <button className="relative z-10 rounded-md border-2 border-blax-800 p-1">
+            <button className="border-blax-800 relative z-10 rounded-md border-2 p-1">
               {!isMenuToggleActive && (
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
