@@ -25,6 +25,7 @@ export const metadata = {
   },
   verification: {
     google: "lp0j-kJDrPDEHKehxKcbNIPWXLkVJUyU4bSLHDrUOCw",
+    google: "R3RMFKMyoSwpHfsq1FMfSSbW0gEe_XgxJciwNPQ2dDk",
   },
 };
 
