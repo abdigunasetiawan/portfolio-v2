@@ -1,12 +1,12 @@
 export const metadata = {
   title: "Abdi Guna Setiawan | Frontend Web Developer Medan & Binjai",
   description: "Website Portfolio Abdi Guna Setiawan, seorang Frontend Web Developer profesional di Medan dan Binjai. Spesialis dalam React, Next.js, dan UI/UX modern.",
-  keywords: ["Frontend Developer Medan", "Web Developer Medan", "Frontend Developer Binjai", "Web Developer Binjai", "Abdi Guna Setiawan", "Next.js Developer Indonesia", "React Developer Medan"],
+  keywords: ["Abdi Guna Setiawan", "Abdi Guna Setiawan Portfolio", "Abdi Guna Setiawan Developer", "Software Engineer Medan", "Software Engineer Binjai", "Software Engineer Indonesia", "Software Developer Medan", "Software Developer Binjai", "Web Programmer Medan", "Web Programmer Binjai", "Junior Software Engineer", "Frontend Software Engineer", "Full Stack Developer Medan", "Professional Programmer Medan", "Frontend Developer Medan", "Frontend Developer Binjai", "Frontend Developer Indonesia", "Next.js Developer Indonesia", "Next.js Developer Medan", "React Developer Medan", "React Developer Binjai", "Tailwind CSS Developer", "TypeScript Developer Indonesia", "JavaScript Developer Medan", "Modern Web Developer", "UI/UX Designer Medan", "Jasa Pembuatan Website Medan", "Jasa Pembuatan Website Binjai", "Jasa Web Developer Medan", "Jasa Programmer Web Medan", "Pembuatan Landing Page Medan", "Web Development Services North Sumatra", "Freelance Programmer Medan", "Freelance Web Developer Binjai", "Frontend Developer Portfolio", "Software Engineer Portfolio", "Web Developer for Hire", "Junior Web Developer Medan", "Tech Internship Medan", "Frontend Engineer Portfolio", "Hire Frontend Developer in Medan", "Best Web Developer in Binjai", "Next.js and Tailwind CSS Specialist Indonesia", "Responsive Website Developer Medan", "Situs Portfolio Abdi Guna Setiawan"],
   openGraph: {
     type: "website",
     url: "https://abdi-dev.vercel.app/",
     title: "Abdi Guna Setiawan | Frontend Web Developer Medan & Binjai",
-    description: "Website Portfolio Abdi Guna Setiawan, seorang Frontend Web Developer profesional di Medan dan Binjai. Spesialis dalam React, Next.js, dan UI/UX modern.",
+    description: "Website Portfolio Abdi Guna Setiawan, seorang Frontend Web Developer di Medan dan Binjai. Spesialis dalam React, Next.js, dan UI/UX modern.",
     images: [
       {
         url: "https://abdi-dev.vercel.app/meta-bg.png",

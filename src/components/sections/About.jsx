@@ -178,7 +178,7 @@ const About = () => {
           {/* _Blob Decoration */}
 
           <p
-            className="max-w-xl text-center text-balance md:max-w-md md:text-left"
+            className="text-blax-700 dark:text-blax-300 max-w-xl text-center text-balance md:max-w-md md:text-left"
             data-aos="fade-left"
             data-aos-duration="1000"
             data-aos-once="true"

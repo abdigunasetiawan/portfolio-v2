@@ -159,8 +159,8 @@ const Navbar = () => {
             className=""
             onClick={handleDarkMode}
           >
-            <button 
-              className="border-blax-800 relative z-10 rounded-md lg:rounded-full border-2 p-1"
+            <button
+              className="border-blax-800 relative z-10 cursor-pointer rounded-md border-2 p-1 lg:rounded-full"
               aria-label="Toggle Dark Mode"
             >
               {!isDarkMode && (
@@ -214,7 +214,7 @@ const Navbar = () => {
             ref={hamburgerRef}
             onClick={handleMenuToggle}
           >
-            <button 
+            <button
               className="border-blax-800 relative z-10 rounded-md border-2 p-1"
               aria-label="Toggle Mobile Menu"
             >

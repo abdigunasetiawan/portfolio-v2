@@ -170,7 +170,7 @@ const Contact = () => {
         </div>
 
         <button
-          className="bg-blax-950 text-blax-50 dark:text-blax-100 mt-2 flex items-center justify-center gap-x-3 rounded-lg px-4 py-4"
+          className="bg-blax-950 text-blax-50 dark:text-blax-100 mt-2 flex cursor-pointer items-center justify-center gap-x-3 rounded-lg px-4 py-4"
           type="submit"
           disabled={isSending}
         >

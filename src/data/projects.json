@@ -3,7 +3,7 @@
     "name": "Forum Programmer Kaputama",
     "category": "Web",
     "description": "Forum Programmer Kaputama is a landing page created for a campus organization, designed to showcase its vision, activities, and community initiatives. This project enhances front-end development skills by transforming complex UI/UX designs into a fully functional website using Tailwind CSS.",
-    "stacks": ["HTML", "CSS", "Javascript", "Tailwind CSS"],
+    "stacks": ["HTML", "CSS", "Javascript", "Tailwind CSS", "React", "Next JS"],
     "image": "/images/projects/forum-programmer-kaputama-crop.png",
     "link": {
       "github": "https://github.com/abdigunasetiawan/fpk-next",
@@ -51,7 +51,7 @@
     "image": "/images/projects/jadwalku.png",
     "link": {
       "github": "https://github.com/abdigunasetiawan/JadwalKu",
-      "demo": "https://falling-words-abdi.vercel.app/"
+      "demo": "https://abdi-dev.vercel.app"
     }
   },
   {

@@ -91,7 +91,8 @@ const Hero = () => {
         </h1>
         <AnimatedText
           text="A Front-End Web Developer based in Medan who loves crafting stunning, user-friendly websites that bring ideas to life."
-          className="text-blax-50 dark:text-blax-100 mt-3 block md:max-w-sm lg:max-w-lg lg:text-balance"
+          // className="text-blax-50 dark:text-blax-100 mt-3 block md:max-w-sm lg:max-w-lg lg:text-balance"
+          className="text-blax-700 dark:text-blax-300 mt-3 block md:max-w-sm lg:max-w-lg lg:text-balance"
           delay={1.4}
           stagger={0.012}
         />
@@ -102,7 +103,7 @@ const Hero = () => {
           transition={{ duration: 0.5, delay: 0.8 }}
         >
           <button
-            className="bg-blax-950 text-blax-50 dark:text-blax-100 flex shrink-0 items-center gap-x-3 rounded-lg px-6 py-4 font-medium transition-transform duration-100 active:scale-95 active:transition-transform active:duration-100"
+            className="bg-blax-950 text-blax-50 dark:text-blax-100 flex shrink-0 cursor-pointer items-center gap-x-3 rounded-lg px-6 py-4 font-medium transition-transform duration-100 active:scale-95 active:transition-transform active:duration-100"
             onClick={() => (window.location.href = "#contact")}
           >
             <span className="">Contact Me</span>
@@ -123,7 +124,7 @@ const Hero = () => {
               <path d="M19 4c1.08 0 2.027 .57 2.555 1.427l-9.555 6.37l-9.555 -6.37a2.999 2.999 0 0 1 2.354 -1.42l.201 -.007h14z" />
             </svg>
           </button>
-          <button className="cta--resume border-blax-950 hover:bg-blax-950 hover:text-blax-200 flex shrink-0 items-center gap-x-3 rounded-lg border-2 px-6 py-3 font-medium active:scale-95">
+          <button className="cta--resume border-blax-950 hover:bg-blax-950 hover:text-blax-200 flex shrink-0 cursor-pointer items-center gap-x-3 rounded-lg border-2 px-6 py-3 font-medium active:scale-95">
             <span className="">
               <span className="hidden md:inline">Download</span> Resume
             </span>
