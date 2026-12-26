@@ -1,313 +1,831 @@
 @import "tailwindcss";
 
-@theme {
-  --font-geist: "Geist", sans-serif;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-  --color-blax-50: #f5f6f6;
-  --color-blax-100: #e5e7e8;
-  --color-blax-200: #ced1d3;
-  --color-blax-300: #abb0b5;
-  --color-blax-400: #81888f;
-  --color-blax-500: #666d74;
-  --color-blax-600: #575b63;
-  --color-blax-700: #4b4e53;
-  --color-blax-800: #424548;
-  --color-blax-900: #3a3c3f;
-  --color-blax-950: #1b1c1e;
+/* The interface is neutral grey. Colour comes only from photos and screenshots. */
+:root {
+  --paper: #191919;
+  --card: #202020;
+  --raised: #2f2f2f;
+  --text: #f3f3f3;
+  --muted: #a6a6a6;
+  --line: rgb(255 255 255 / 0.09);
+  --field: rgb(255 255 255 / 0.24);
+  --edge: rgb(255 255 255 / 0.07);
+  color-scheme: dark;
+}
 
-  --breakpoint-2xl: 1440px;
+[data-theme="light"] {
+  --paper: #f5f5f5;
+  --card: #ffffff;
+  --raised: #ececec;
+  --text: #181818;
+  --muted: #616161;
+  --line: rgb(0 0 0 / 0.11);
+  --field: rgb(0 0 0 / 0.32);
+  --edge: rgb(255 255 255 / 0.9);
+  color-scheme: light;
+}
 
-  --animate-scale: scale 3s infinite;
-  --animate-marquee: marquee 30s linear infinite;
-
-  @keyframes scale {
-    0% {
-      transform: scale(1);
-    }
-
-    33% {
-      transform: scale(1.2);
-    }
-
-    66% {
-      transform: scale(0.8);
-    }
-
-    100% {
-      transform: scale(1);
-    }
-  }
-
-  @keyframes marquee {
-    0% {
-      transform: translateX(0%);
-    }
-
-    100% {
-      transform: translateX(-50%);
-    }
-  }
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, #e5e7eb);
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+
+  /* A slim floating pill in place of the browser's scrollbar. Touch screens keep their own. */
+  @media (hover: hover) and (pointer: fine) {
+    ::-webkit-scrollbar {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    html::-webkit-scrollbar-track {
+      background: var(--paper);
+    }
+    /* The clear border is the gap around the pill, and keeps it easy to grab. */
+    ::-webkit-scrollbar-thumb {
+      min-height: 3rem;
+      border: 0.25rem solid transparent;
+      border-radius: 999px;
+      background: var(--field) padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--muted);
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background-color: var(--text);
+    }
+
+    /* Firefox. Chrome drops the pill if it sees these, so they stay behind a check. */
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--field) transparent;
+      }
+    }
   }
 }
 
-@custom-variant dark (&:where(.dark, .dark *));
-
-html {
-  scroll-padding: 32px;
+@utility wrap {
+  width: 100%;
+  max-width: 71rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
 }
 
-html[data-smooth-scroll="false"] {
-  scroll-behavior: auto;
+@utility title {
+  font-size: clamp(1.75rem, 3.2vw, 2.375rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
 }
 
-html[data-smooth-scroll="true"] {
-  scroll-behavior: smooth;
+@utility card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.125rem;
+  box-shadow: inset 0 1px 0 var(--edge);
 }
 
-section#hero .cta--resume {
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.625rem;
+  padding-inline: 1.125rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
   transition:
-    background-color 300ms,
-    transform 100ms,
-    color 300ms;
+    background-color 150ms,
+    opacity 150ms,
+    scale 150ms;
+  &:active {
+    scale: 0.97;
+  }
 }
 
-section#hero .cta--resume:hover {
-  transition:
-    background-color 300ms,
-    transform 100ms,
-    color 300ms;
+@utility btn-solid {
+  background: var(--text);
+  color: var(--paper);
+  &:hover {
+    opacity: 0.86;
+  }
 }
 
-section#hero .cta--resume:active {
-  transition:
-    background-color 300ms,
-    transform 100ms,
-    color 300ms;
+@utility btn-soft {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 var(--edge);
+  &:hover {
+    background: var(--raised);
+  }
 }
 
-.blob-1 .blob-container {
-  animation: moveShapeBlob1 12s infinite linear;
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 150ms;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
-.blob-1 .blob-shape {
-  animation:
-    rotateShape 12s infinite linear,
-    changeShapeBlob1 6s infinite linear;
+/* Overlapped screenshots, tilted like cards in a hand. */
+.fan > * {
+  rotate: calc(var(--from-middle) * 2.5deg);
 }
 
-.blob-2 .blob-container {
-  animation: moveShapeBlob2 12s infinite linear;
+/* Selected work: screenshots held like a hand of cards. --open runs from a closed pile (0) to the full fan (1). */
+
+.hand {
+  touch-action: pan-y;
+  --card-width: min(26rem, 64vw);
+  --step: min(8.5rem, 12vw);
+  position: relative;
+  height: calc(var(--card-width) * 0.5625 + 9rem);
+}
+.hand li {
+  position: absolute;
+  top: 4.5rem;
+  left: calc(50% - var(--card-width) / 2);
+  width: var(--card-width);
+  aspect-ratio: 16 / 9;
+  transform-origin: 50% 160%;
+  translate: calc((var(--from-middle) * var(--step) + var(--side) * 1.5rem) * var(--open)) calc(var(--from-middle) * var(--from-middle) * 0.5rem * var(--open));
+  rotate: calc(var(--from-middle) * 5deg * var(--open));
+}
+.hand li[data-active="true"] {
+  translate: calc(var(--from-middle) * var(--step) * var(--open)) -1.5rem;
+  rotate: 0deg;
+  scale: 1.06;
+}
+.hand button {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--raised);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 0.75rem 2rem rgb(0 0 0 / 0.22);
 }
 
-.blob-2 .blob-shape {
-  animation:
-    rotateShape 12s infinite linear,
-    changeShapeBlob2 6s infinite linear;
+/* ---------- Motion ----------
+   Everything that moves sits inside this query, so visitors who ask for less motion get a still page. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Arrives on load. Stagger with --delay. */
+  .enter {
+    animation: enter 700ms var(--delay, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* An icon that leans the way it points while its link or button is hovered. Set --nudge. */
+  .nudge {
+    transition: translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) {
+    :is(a, button):hover .nudge {
+      translate: var(--nudge, 2px 0);
+    }
+    a:hover .logo > span {
+      animation: bar 600ms calc(var(--bar) * 70ms) ease-in-out;
+    }
+  }
+
+  .fan > * {
+    transition:
+      translate 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      rotate 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) {
+    a:hover .fan > * {
+      translate: calc(var(--from-middle) * 0.7rem) -0.25rem;
+      rotate: calc(var(--from-middle) * 4deg);
+    }
+  }
+
+  .hand li {
+    transition:
+      translate 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      rotate 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      scale 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* The paper plane loops across its button while a message is on its way. */
+  .fly {
+    animation: fly 900ms ease-in infinite;
+  }
+  /* A line icon that draws itself. */
+  .draw path {
+    stroke-dasharray: 1;
+    animation: draw 700ms 150ms ease-out both;
+  }
+
+  .theme-icon {
+    transition: rotate 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Tied to scroll position. Browsers without scroll timelines simply show the finished state. */
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0rem entry 13rem;
+    }
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 55%;
+    }
+  }
 }
 
-@keyframes rotateShape {
+[data-theme="light"] .theme-icon {
+  rotate: 180deg;
+}
+
+@keyframes enter {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(12px);
   }
-
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+@keyframes settle {
+  from {
+    scale: 1.12;
+  }
+}
+@keyframes bar {
+  50% {
+    transform: scaleY(0.5);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
   to {
-    transform: rotate(360deg);
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fly {
+  45% {
+    opacity: 0;
+    translate: 0.75rem -0.75rem;
+  }
+  46% {
+    opacity: 0;
+    translate: -0.5rem 0.5rem;
   }
 }
 
-@keyframes changeShapeBlob1 {
+/* ---------- Menu on phones and tablets ---------- */
 
-  0%,
-  100% {
-    border-radius: 30% 70% 37% 63% / 18% 31% 69% 82%;
-  }
-
-  20% {
-    border-radius: 74% 26% 58% 42% / 44% 31% 69% 56%;
-  }
-
-  40% {
-    border-radius: 88% 12% 15% 85% / 44% 82% 18% 56%;
-  }
-
-  60% {
-    border-radius: 76% 24% 39% 61% / 18% 82% 18% 82%;
-  }
-
-  80% {
-    border-radius: 71% 29% 62% 38% / 52% 82% 18% 48%;
-  }
-}
-
-@keyframes moveShapeBlob1 {
-
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-
-  40% {
-    transform: translate(32px, 32px);
-  }
-
-  80% {
-    transform: translate(-32px, -32px);
-  }
-}
-
-@keyframes changeShapeBlob2 {
-
-  0%,
-  100% {
-    border-radius: 30% 70% 37% 63% / 18% 31% 69% 82%;
-  }
-
-  20% {
-    border-radius: 27% 73% 62% 38% / 52% 82% 18% 48%;
-  }
-
-  40% {
-    border-radius: 32% 68% 52% 48% / 73% 39% 61% 27%;
-  }
-
-  60% {
-    border-radius: 63% 37% 82% 18% / 56% 34% 66% 44%;
-  }
-
-  80% {
-    border-radius: 76% 24% 71% 29% / 21% 80% 20% 79%;
-  }
-}
-
-@keyframes moveShapeBlob2 {
-
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-
-  40% {
-    transform: translate(32px, 32px);
-  }
-
-  80% {
-    transform: translate(-32px, -32px);
-  }
-}
-
-.container-center-padding {
-  @apply container mx-auto px-4 md:px-8 lg:px-12 xl:px-16;
-}
-
-.hamburger__line {
-  @apply block h-[3px] w-full rounded-[10px] bg-slate-800 transition;
-}
-
-#hamburger-toggle.active span:nth-child(1) {
-  @apply rotate-45 transition;
-}
-
-#hamburger-toggle.active span:nth-child(2) {
-  @apply opacity-0 transition;
-}
-
-#hamburger-toggle.active span:nth-child(3) {
-  @apply -rotate-45 transition;
-}
-
-#navigationLinks {
+/* Closed means invisible, which also keeps its links out of reach of the Tab key. */
+.site-menu[data-open="false"] {
+  visibility: hidden;
   opacity: 0;
-  display: flex;
-  transition: opacity 600ms;
+  translate: 0 -0.5rem;
+}
+.menu-icon path {
+  transform-origin: center;
+}
+[aria-expanded="true"] > .menu-icon path:nth-child(1) {
+  transform: translateY(4.5px) rotate(45deg);
+}
+[aria-expanded="true"] > .menu-icon path:nth-child(2) {
+  opacity: 0;
+}
+[aria-expanded="true"] > .menu-icon path:nth-child(3) {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu {
+    transition:
+      opacity 200ms,
+      visibility 200ms,
+      translate 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .menu-icon path {
+    transition:
+      opacity 150ms,
+      transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+/* ---------- View transitions ---------- */
+
+/* The bar keeps its own layer, so project cards slide underneath it. */
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  z-index: 1;
+}
+
+/* Filtering projects: cards that stay glide to their new place, the rest fade. */
+::view-transition-group(.card-move) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-new(.card-in) {
+  animation: card-in 350ms 80ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+::view-transition-old(.card-out) {
+  animation: card-in 160ms ease-in reverse both;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* Switching theme: the new colours open out from the button. */
+[data-switching] .site-header {
+  view-transition-name: none;
+}
+[data-switching]::view-transition-old(root) {
+  animation: none;
+}
+[data-switching]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: open 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes open {
+  from {
+    clip-path: circle(0 at var(--switch-x) var(--switch-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--switch-x) var(--switch-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------- About: a light over the text ---------- */
+
+/* Registered so they can be animated. --light is where the light wanders, --point is the pointer, and --follow goes
+   from 0 to 1 to move it from one to the other, so it never jumps. */
+@property --light-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --light-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 40%;
+}
+@property --point-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --point-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 40%;
+}
+@property --follow {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.torch {
+  --unlit: #777;
+  --at-x: calc(var(--light-x) * (1 - var(--follow)) + var(--point-x) * var(--follow));
+  --at-y: calc(var(--light-y) * (1 - var(--follow)) + var(--point-y) * var(--follow));
+  background: radial-gradient(circle clamp(9rem, 24vw, 17rem) at var(--at-x) var(--at-y), var(--text) 25%, var(--unlit)) text;
+  color: transparent;
+}
+[data-theme="light"] .torch {
+  --unlit: #8b8b8b;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .torch {
+    transition:
+      --point-x 300ms ease-out,
+      --point-y 300ms ease-out,
+      --follow 600ms ease-in-out;
+  }
+}
+
+/* ---------- Experience: stops on a thread of falling grains ---------- */
+
+.thread-stop {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 1rem;
+}
+@media (min-width: 48rem) {
+  /* The stop stays in the middle column, whichever side the words are on. */
+  .thread-stop {
+    grid-template-columns: 1fr 3.5rem 1fr;
+    gap: 1.75rem;
+  }
+  .thread-stop > [data-knot] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .thread-stop:nth-child(odd) > div {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .thread-stop:nth-child(even) > div {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* ---------- Certificates: names that show their paper ---------- */
+
+.certificates {
+  margin-top: 2.5rem;
+}
+.certificates > li > button {
+  position: relative;
+  width: min(30rem, 100%);
+  padding: 1rem 0.5rem;
+}
+.certificate-chevron {
+  transition: rotate 300ms;
+}
+[data-open="true"] .certificate-chevron {
+  rotate: 180deg;
+}
+.certificate-sheet {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.certificate-sheet > div {
+  overflow: hidden;
+}
+[data-open="true"] > .certificate-sheet {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.certificate-paper {
+  width: min(34rem, 100%);
+  margin: 0.75rem auto 1rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--raised);
+}
+.certificate-peek {
+  display: none;
+}
+/* Only where a mouse is used and there is room beside the names. */
+@media (hover: hover) and (min-width: 62rem) {
+  .certificate-peek {
+    --side: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: block;
+    width: 15.5rem;
+    aspect-ratio: 1.414;
+    overflow: hidden;
+    border-radius: 0.625rem;
+    box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.28);
+    opacity: 0;
+    pointer-events: none;
+    translate: calc(-50% + var(--side) * 18rem) -50%;
+    rotate: 0deg;
+    scale: 0.8;
+  }
+  .certificates > li:nth-child(even) .certificate-peek {
+    --side: -1;
+  }
+  .certificates > li:not([data-open="true"]) > button:is(:hover, :focus-visible) > .certificate-peek,
+  .certificates:not(:has(button:hover)) > li[data-peek="true"] > button > .certificate-peek {
+    opacity: 1;
+    translate: calc(-50% + var(--side) * 23.5rem + var(--lean-x, 0) * 2rem) calc(-50% + var(--lean-y, 0) * 1.5rem);
+    rotate: calc(var(--side) * 4deg + var(--lean-x, 0) * 4deg);
+    scale: 1;
+  }
+  .certificates:has(button:hover) > li > button:not(:hover) > span:not(.certificate-peek) {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .certificate-sheet {
+    transition:
+      grid-template-rows 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 500ms;
+  }
+  .certificate-peek {
+    transition:
+      opacity 200ms,
+      translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      rotate 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      scale 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .certificates > li > button > span:not(.certificate-peek) {
+    transition: opacity 250ms;
+  }
+}
+
+/* ---------- Contact: a letter in an envelope ---------- */
+
+.letter-scene {
+  --envelope: min(36rem, 100vw - 2.5rem);
+  --pocket: max(calc(var(--envelope) * 0.36), 9.5rem);
+  position: relative;
+  padding-bottom: 3rem;
+}
+/* Cuts the letter off at the bottom of the envelope, so it can slide in without coming out below. */
+.letter-window {
+  overflow: clip;
+  overflow-clip-margin: 0px;
+  width: calc(var(--envelope) - 2.5rem);
+  margin-inline: auto;
+}
+.letter {
+  padding: 1rem 1.5rem calc(var(--pocket) + 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--card);
+  text-align: left;
+}
+.letter-line {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: baseline;
+  border-bottom: 1px solid var(--field);
+}
+/* Browsers tint what they fill in and ignore a colour set here. So the tint is cut down to the letters, and the paper laid over it. */
+.letter-line > input:autofill {
+  background-clip: text;
+  box-shadow: inset 0 0 0 100vmax var(--card);
+  filter: none;
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+}
+.letter-line:focus-within {
+  border-color: var(--text);
+}
+/* Ruled paper: a line under every row of text, scrolling along with it. */
+.letter-body {
+  --row: 2.25rem;
+  min-height: calc(var(--row) * 3);
+  max-height: calc(var(--row) * 9);
+  line-height: var(--row);
+  background: repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--field) calc(var(--row) - 1px) var(--row)) local;
+}
+.letter-body:focus {
+  background-image: repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--muted) calc(var(--row) - 1px) var(--row));
+}
+.letter-pocket {
+  position: absolute;
+  bottom: 3rem;
+  left: calc(50% - var(--envelope) / 2);
+  width: var(--envelope);
+  height: var(--pocket);
   pointer-events: none;
 }
-
-#navigationLinks.open {
-  pointer-events: visible;
-  transition: opacity 500ms;
-  opacity: 1;
-}
-
-#animatedLayer {
+/* The button is the seal: it sits where the folds meet. */
+.letter-seal {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 100%;
-  height: 100vh;
-  transform-origin: top right;
-  clip-path: circle(0px at 100% 0%);
-  transition: clip-path 800ms ease-in-out 200ms, visibility 0s linear 1000ms, backdrop-filter 800ms ease-in-out 200ms;
+  top: 58%;
+  left: 50%;
+  translate: -50% -50%;
+  pointer-events: auto;
+}
+[data-stage="closed"] .letter,
+[data-stage="gone"] .letter {
   visibility: hidden;
-  backdrop-filter: blur(0px);
+  translate: 0 calc(100% - var(--pocket) + 1rem);
+}
+[data-stage="gone"] .letter-seal {
+  visibility: hidden;
+  opacity: 0;
 }
 
-#animatedLayer.active {
-  visibility: visible;
-  backdrop-filter: blur(20px);
-  clip-path: circle(141.4% at 100% 0);
-  transition: clip-path 800ms ease-in-out, visibility 0s linear 0s, backdrop-filter 800ms ease-in-out;
-}
-
-#navigationLinks.open li {
-  animation: fadeInUp 500ms forwards ease-in-out;
-}
-
-#navigationLinks.close li {
-  animation: fadeOutDown 200ms forwards ease-in-out;
-}
-
-.dark #navigationLinks.open {
-  background-color: transparent;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 50px, 0);
+@media (prefers-reduced-motion: no-preference) {
+  .letter {
+    transition:
+      translate 750ms cubic-bezier(0.5, 0, 0.2, 1),
+      visibility 0s;
   }
+  [data-stage="closed"] .letter,
+  [data-stage="gone"] .letter {
+    transition:
+      translate 750ms cubic-bezier(0.5, 0, 0.2, 1),
+      visibility 0s 1.25s;
+  }
+  [data-stage="gone"] .letter-seal {
+    transition:
+      opacity 300ms 1.2s,
+      visibility 0s 1.5s;
+  }
+}
 
-  to {
+/* ---------- Idle: what moves while nobody touches anything ----------
+   The grains are drawn on canvases in components/grains. This is the rest. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Every card in the hand floats at its own moment. */
+  .hand button {
+    animation: float 6s calc(var(--card) * -1.7s) ease-in-out infinite;
+  }
+  .glint {
+    animation: glint 8s calc(var(--turn) * 0.3s) ease-in-out infinite;
+  }
+  .logo > span {
+    animation: bar-idle 7s calc(var(--bar) * 110ms) ease-in-out infinite;
+  }
+  .nod {
+    animation: nod 2.8s ease-in-out infinite;
+  }
+}
+[data-away] :is(.hand button, .glint, .nod) {
+  animation-play-state: paused;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-0.5rem) rotate(0.6deg);
+  }
+}
+@keyframes glint {
+  0%,
+  26%,
+  100% {
+    opacity: 0.7;
+  }
+  8% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translateY(-0.25rem);
+  }
+  16% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bar-idle {
+  5% {
+    transform: scaleY(0.55);
+  }
+  10% {
+    transform: none;
+  }
+}
+@keyframes nod {
+  50% {
+    transform: translateY(0.1875rem);
   }
 }
 
-@keyframes fadeOutDown {
-  from {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+/* ---------- One project: what it does, one line lit at a time ---------- */
 
-  to {
-    opacity: 0;
-    transform: translate3d(0, 50px, 0);
+.points {
+  display: grid;
+  gap: 3.5rem;
+  margin-top: 3.5rem;
+}
+.points p {
+  color: var(--muted);
+}
+.points [data-active="true"] p {
+  color: var(--text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .points p {
+    transition: color 600ms;
   }
 }
 
-@media screen and (min-width: 1024px) {
-  html {
-    scroll-behavior: smooth;
-  }
+/* ---------- Projects: pictures without cards, one column hanging lower than the other ---------- */
 
-  body {
-    cursor: none;
+.shots {
+  display: grid;
+  gap: 4.5rem 3.5rem;
+  margin-top: 4.5rem;
+}
+.shot {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  background: var(--raised);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 0.75rem 2rem rgb(0 0 0 / 0.16);
+}
+/* Certificates: smaller and closer together, with the middle column hanging lower. */
+.papers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 1.25rem;
+  margin-top: 3.5rem;
+}
+.papers .shot {
+  border-radius: 0.625rem;
+}
+@media (min-width: 48rem) {
+  .papers {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3.5rem 2.25rem;
+    padding-bottom: 4rem;
   }
-
-  #navigationLinks {
-    opacity: 1;
+  .papers > li:nth-child(3n + 2) {
+    top: 4rem;
     position: relative;
-    height: auto;
-    width: max-content;
-    flex-direction: row;
-    pointer-events: visible;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .papers > [data-active="true"] .shot {
+    scale: 1.025;
+  }
+}
+/* Certificates are paper, not screens. */
+.shot-paper {
+  aspect-ratio: 1.414;
+}
+@media (min-width: 48rem) {
+  .shots {
+    grid-template-columns: 1fr 1fr;
+  }
+  .shots > li:nth-child(even) {
+    margin-top: 7rem;
+    margin-bottom: -7rem;
+  }
+  .shots:has(> li:nth-child(even):last-child) {
+    padding-bottom: 7rem;
+  }
+  /* A last one without a neighbour stands in the middle. */
+  .shots > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 1.75rem);
+  }
+  .shots > li:last-child:nth-child(odd):not(:first-child) {
+    margin-top: 7rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shot {
+    animation: float 7s calc(var(--card) * -1.9s) ease-in-out infinite;
+    transition: scale 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .shots > [data-active="true"] .shot {
+    scale: 1.025;
   }
 }

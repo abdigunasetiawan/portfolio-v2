@@ -1,10 +1,5 @@
+import { site } from "@/data/site";
+
 export default function robots() {
-  return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: "/private/",
-    },
-    sitemap: "https://abdi-dev.vercel.app/sitemap.xml",
-  };
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${site.url}/sitemap.xml` };
 }

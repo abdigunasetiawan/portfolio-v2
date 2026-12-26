@@ -1,0 +1,96 @@
+/* ---------- Tanda pengenal ---------- */
+
+.badges {
+  display: grid;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  transform-origin: 50% 0;
+}
+/* Two bands that meet in the slot of the card. */
+.badge-strap {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 1.5rem;
+  margin-bottom: -1.2rem;
+  height: var(--strap, 4rem);
+  background: color-mix(in srgb, var(--text) 20%, var(--paper));
+  clip-path: polygon(0 0, 32% 0, 50% 82%, 68% 0, 100% 0, 62% 100%, 38% 100%);
+}
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  width: min(18.5rem, 82vw);
+  padding: 0.875rem 1.375rem 1.25rem;
+}
+.badge-slot {
+  width: 2.75rem;
+  height: 0.5rem;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@media (min-width: 62rem) {
+  .badges {
+    grid-template-columns: repeat(3, 18.5rem);
+    gap: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .badge {
+    height: auto;
+  }
+  .badges > li {
+    --strap: 4.5rem;
+  }
+  .badges > li:nth-child(2) {
+    --strap: 8rem;
+  }
+  .badges > li:nth-child(3) {
+    --strap: 6rem;
+  }
+  .badge-card {
+    min-height: 22rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .badge {
+    animation: sway 7s calc(var(--badge) * -2.6s) ease-in-out infinite alternate;
+  }
+  /* A push from the pointer: it swings out and settles again. */
+  @media (hover: hover) {
+    .badges > li:hover .badge-card {
+      animation: push 1.6s ease-out;
+      transform-origin: 50% calc(var(--strap, 4rem) * -1);
+    }
+  }
+}
+[data-away] .badge {
+  animation-play-state: paused;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-1.3deg);
+  }
+  to {
+    transform: rotate(1.3deg);
+  }
+}
+@keyframes push {
+  20% {
+    transform: rotate(2.4deg);
+  }
+  50% {
+    transform: rotate(-1.5deg);
+  }
+  78% {
+    transform: rotate(0.6deg);
+  }
+}

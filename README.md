@@ -1,12 +1,22 @@
-# React + Vite
+# abdi.dev
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio of Abdi Guna Setiawan, built with Next.js and Tailwind CSS.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Editing content
 
-## Expanding the ESLint configuration
+- Projects: `src/data/projects.js`. Add an image named after the project's `slug` to `public/projects/` (WebP, 16:9). Set `featured: true` to show it as a card on the home page. Leave out `demo` or `source` when there is no link. What its own page says beyond the summary is in `src/data/projectDetails.js`.
+- Certificates: `src/data/certificates.js`. All of them are on `/certificates`, each with its own page at its `slug`. The ones marked `featured` are also on the home page.
+- Study, work and organisations: `src/data/history.js`, newest first, with the words in both languages.
+- Social links and other tools: `src/data/site.js`.
+- Colours: the variables at the top of `src/app/globals.css`.
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The tool bars and counts on the home page come from the project data.
+
+## Contact form
+
+Copy `.env.example` to `.env.local` and fill in `RESEND_API_KEY` and `CONTACT_TO_EMAIL`. Set the same two variables on Vercel.

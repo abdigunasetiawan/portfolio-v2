@@ -1,102 +1,87 @@
-import https from "https";
+import https from "node:https";
 
-export const runtime = "nodejs";
+const LIMITS = { name: 100, email: 200, message: 5000 };
 
+const escapeHtml = (text) =>
+  text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+// Plain https with family: 4, because IPv6 lookups to Resend can hang on some networks.
 function sendViaResend(payload, apiKey) {
   return new Promise((resolve, reject) => {
     const body = Buffer.from(JSON.stringify(payload), "utf8");
-
     const req = https.request(
       {
         hostname: "api.resend.com",
-        port: 443,
         path: "/emails",
         method: "POST",
         family: 4,
+        timeout: 15000,
         headers: {
           Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json",
           "Content-Length": body.length,
           "User-Agent": "portfolio-contact/1.0",
         },
-        timeout: 15000,
       },
       (res) => {
-        res.setEncoding("utf8");
         let data = "";
+        res.setEncoding("utf8");
         res.on("data", (chunk) => (data += chunk));
-        res.on("end", () => {
-          try {
-            resolve({ status: res.statusCode, body: JSON.parse(data) });
-          } catch {
-            resolve({ status: res.statusCode, body: data });
-          }
-        });
-      }
+        res.on("end", () => resolve({ ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode, data }));
+      },
     );
-
-    req.on("timeout", () => {
-      req.destroy();
-      reject(new Error("Request timeout"));
-    });
-
+    req.on("timeout", () => req.destroy(new Error("Resend request timed out")));
     req.on("error", reject);
-    req.write(body);
-    req.end();
+    req.end(body);
   });
 }
 
 export async function POST(request) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL || "abdi01dev@gmail.com";
+  let input;
+  try {
+    input = await request.json();
+  } catch {
+    return Response.json({ error: "invalid" }, { status: 400 });
+  }
+
+  // Bots fill the hidden field. Answer as if it worked and send nothing.
+  if (input?.website) return Response.json({ success: true });
+
+  const fields = {};
+  for (const [key, max] of Object.entries(LIMITS)) {
+    const value = typeof input?.[key] === "string" ? input[key].trim() : "";
+    if (!value || value.length > max) return Response.json({ error: "invalid", field: key }, { status: 400 });
+    fields[key] = value;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+    return Response.json({ error: "invalid", field: "email" }, { status: 400 });
+  }
+
+  const { RESEND_API_KEY, CONTACT_TO_EMAIL } = process.env;
+  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
+    console.error("[contact] RESEND_API_KEY or CONTACT_TO_EMAIL is not set");
+    return Response.json({ error: "unavailable" }, { status: 503 });
+  }
 
   try {
-    const { name, email, subject, message } = await request.json();
-
-    if (!name || !email || !subject || !message) {
-      return Response.json({ error: "Missing required fields" }, { status: 400 });
-    }
-
     const result = await sendViaResend(
       {
-        from: "onboarding@resend.dev",
-        to: toEmail,
-        reply_to: email,
-        subject: `[Portfolio Contact] ${subject}`,
-        html: `
-          <div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 24px; border: 1px solid #eee; border-radius: 8px;">
-            <h2 style="margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 12px;">New Contact Form Submission</h2>
-            <table style="width: 100%; border-collapse: collapse;">
-              <tr>
-                <td style="padding: 8px 0; font-weight: bold; width: 100px;">Name</td>
-                <td style="padding: 8px 0;">${name}</td>
-              </tr>
-              <tr>
-                <td style="padding: 8px 0; font-weight: bold;">Email</td>
-                <td style="padding: 8px 0;"><a href="mailto:${email}">${email}</a></td>
-              </tr>
-              <tr>
-                <td style="padding: 8px 0; font-weight: bold;">Subject</td>
-                <td style="padding: 8px 0;">${subject}</td>
-              </tr>
-            </table>
-            <hr style="border: none; border-top: 1px solid #eee; margin: 16px 0;" />
-            <p style="font-weight: bold; margin-bottom: 8px;">Message:</p>
-            <p style="white-space: pre-wrap; background: #f9f9f9; padding: 12px; border-radius: 6px; margin: 0;">${message}</p>
-            <p style="margin-top: 20px; font-size: 12px; color: #999;">Sent via Portfolio Contact Form</p>
-          </div>
-        `,
+        from: "Portfolio <onboarding@resend.dev>",
+        to: CONTACT_TO_EMAIL,
+        reply_to: fields.email,
+        subject: `[Portfolio] Message from ${fields.name.replace(/\s+/g, " ")}`,
+        text: `${fields.name} <${fields.email}>\n\n${fields.message}`,
+        html: `<div style="font-family:sans-serif;max-width:600px"><p><strong>${escapeHtml(fields.name)}</strong><br>${escapeHtml(fields.email)}</p><p style="white-space:pre-wrap">${escapeHtml(fields.message)}</p></div>`,
       },
-      apiKey
+      RESEND_API_KEY,
     );
-
-    if (result.status !== 200) {
-      return Response.json({ error: result.body?.message || "Failed to send" }, { status: 500 });
+    if (!result.ok) {
+      console.error("[contact] Resend answered", result.status, result.data);
+      return Response.json({ error: "failed" }, { status: 502 });
     }
-
-    return Response.json({ success: true, id: result.body.id }, { status: 200 });
-  } catch (err) {
-    console.error("[Unexpected Error]", err.message || err);
-    return Response.json({ error: "Internal server error" }, { status: 500 });
+    return Response.json({ success: true });
+  } catch (error) {
+    console.error("[contact]", error.message);
+    return Response.json({ error: "failed" }, { status: 502 });
   }
 }

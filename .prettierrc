@@ -1,5 +1,0 @@
-{
-  "plugins": ["prettier-plugin-tailwindcss"],
-  "printWidth": 9999999999,
-  "singleAttributePerLine": true
-}

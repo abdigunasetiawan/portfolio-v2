@@ -1,0 +1,128 @@
+/* Motion for the three homepage layouts. The plain rules are what visitors who ask for less motion get. */
+
+.fall-word {
+  position: absolute;
+  top: var(--rest);
+  left: var(--x);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fall-word {
+    top: 0;
+    animation: fall var(--time) var(--wait) linear infinite;
+  }
+  .dots span {
+    animation: dot 900ms calc(var(--dot) * 140ms) ease-in-out infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Screens come out of the distance one after another while the page holds still. */
+    .approach {
+      height: calc(var(--count) * 90svh + 100svh);
+      view-timeline: --approach block;
+    }
+    .approach-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: clip;
+    }
+    .approach-item {
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      align-content: center;
+      animation: approach linear both;
+      animation-timeline: --approach;
+      animation-range: contain calc(var(--index) / var(--count) * 100% - 5%) contain calc((var(--index) + 1) / var(--count) * 100% + 5%);
+    }
+    .approach-item:first-child {
+      animation-name: approach-first;
+    }
+    .approach-item:last-child {
+      animation-name: approach-last;
+    }
+
+    .say-left,
+    .say-right {
+      animation: say linear both;
+      animation-timeline: view();
+      animation-range: entry 0rem entry 11rem;
+      transform-origin: 0 100%;
+    }
+    .say-right {
+      transform-origin: 100% 100%;
+    }
+  }
+}
+
+@keyframes fall {
+  from {
+    translate: 0 -2rem;
+  }
+  to {
+    translate: 0 100cqh;
+  }
+}
+@keyframes dot {
+  50% {
+    opacity: 0.25;
+    translate: 0 -0.2rem;
+  }
+}
+@keyframes say {
+  from {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 1.5rem;
+  }
+}
+/* One screen has nearly gone before the next shows, so their words never sit on top of each other. */
+@keyframes approach {
+  0%,
+  11% {
+    opacity: 0;
+    scale: 0.6;
+    pointer-events: none;
+  }
+  28%,
+  72% {
+    opacity: 1;
+    scale: 1;
+    pointer-events: auto;
+  }
+  89%,
+  100% {
+    opacity: 0;
+    scale: 1.15;
+    pointer-events: none;
+  }
+}
+@keyframes approach-first {
+  0%,
+  72% {
+    opacity: 1;
+    scale: 1;
+    pointer-events: auto;
+  }
+  89%,
+  100% {
+    opacity: 0;
+    scale: 1.15;
+    pointer-events: none;
+  }
+}
+@keyframes approach-last {
+  0%,
+  11% {
+    opacity: 0;
+    scale: 0.6;
+    pointer-events: none;
+  }
+  28%,
+  100% {
+    opacity: 1;
+    scale: 1;
+    pointer-events: auto;
+  }
+}

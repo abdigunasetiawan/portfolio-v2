@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Geist;src:url(../../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2);font-weight:100 900}
+*{margin:0}body{width:1600px;height:900px;overflow:hidden;position:relative;background:radial-gradient(90% 75% at 50% 66%,#333 0,#1d1d1d 55%,#121212 100%);color:#f6f6f6;font-family:Geist;text-align:center}
+h1{position:absolute;top:70px;width:100%;font-size:104px;line-height:1;font-weight:600;letter-spacing:-.045em}
+p{position:absolute;top:196px;width:100%;font-size:42px;line-height:1.2;letter-spacing:-.022em;color:#a3a3a3}
+canvas{position:absolute;left:0;top:0;width:1600px;height:900px}</style>
+<h1>e-PBB Binjai</h1><p>Cek tagihan Pajak Bumi dan Bangunan</p><canvas width="3200" height="1800"></canvas>
+<script>
+const n=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)};
+const c=document.querySelector("canvas").getContext("2d");c.scale(2,2);c.fillStyle="#f3f3f3";
+// A house beside two taller buildings, on a line of ground.
+const line=new Path2D("M590 590L770 440L950 590M626 562V800H914V562M738 800V680H802V800M664 622H716V674H664zM824 622H876V674H824zM950 800V380H1110V800M1110 800V500H1230V800M490 800V540H626M530 590H560M530 640H560M530 690H560M530 740H560M985 430H1005M1055 430H1075M985 490H1005M1055 490H1075M985 550H1005M1055 550H1075M985 610H1005M1055 610H1075M985 670H1005M1055 670H1075M985 730H1005M1055 730H1075M1145 550H1195M1145 610H1195M1145 670H1195M1145 730H1195");
+const body=new Path2D("M590 590L770 440L950 590H914V800H626V590zM950 380H1110V800H950zM1110 500H1230V800H1110zM490 540H626V800H490z");
+c.lineWidth=11;c.lineCap=c.lineJoin="round";
+const test=document.createElement("canvas");test.width=1600;test.height=900;const t=test.getContext("2d");t.lineWidth=11;t.lineCap=t.lineJoin="round";
+t.stroke(line);const a=t.getImageData(0,0,1600,900).data;t.clearRect(0,0,1600,900);t.fill(body);const b=t.getImageData(0,0,1600,900).data;
+const pick=d=>{const r=[];for(let i=3;i<d.length;i+=4)if(d[i]>128){const k=(i-3)/4;r.push([k%1600,Math.floor(k/1600)])}return r};
+const L=pick(a),B=pick(b);
+for(let i=0;i<13500;i++){const from=n(i,5)<.13?B:L;let [x,y]=from[Math.floor(n(i,1)*from.length)];let s=1.3+n(i,2)*2;
+ // One in nine has come loose and drifts to the right, as in the portrait.
+ if(n(i,7)<.11){const d=n(i,8)**1.8;x+=d*330;y-=d*120*n(i,9);s*=1-d*.7}
+ c.globalAlpha=from===B?.55:1;c.fillRect(x+n(i,3),y+n(i,4),s,s)}
+c.globalAlpha=.9;for(let i=0;i<2600;i++){const x=200+n(i,21)*1200,e=Math.min(1,(x-200)/260,(1400-x)/260);const s=(1+n(i,22)*1.8)*e;c.fillRect(x,803+(n(i,23)+n(i,24)-1)*9+Math.sin(x*.012)*2,s,s)}
+</script>
