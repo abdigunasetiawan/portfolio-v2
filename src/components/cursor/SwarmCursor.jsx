@@ -7,7 +7,7 @@
  * Changed for this site, each place marked "Site:":
  * - covers the window, and pours around links anywhere on the page, not only inside its own container
  * - learns what is under the pointer from events: asking the browser on every frame took a third of its time
- * - steps aside over text fields
+ * - steps aside over text fields, and over the portrait, which has its own answer to the pointer
  * - rests completely while there is nothing to show, and skips frames on fast screens
  * - keeps its settings in an effect, and has no CSS file or cursor hiding of its own
  */
@@ -310,6 +310,7 @@ const SwarmCursor = ({
     // Site: with idle="hide" nothing shows until the pointer first arrives.
     let presence = settingsRef.current.idle === 'hide' ? 0 : 1;
     let typing = false;
+    let away = false;
     let over = null;
     let introClock = settingsRef.current.intro && !reduce ? 0 : 1;
     let raf = 0;
@@ -637,6 +638,25 @@ const SwarmCursor = ({
       over = (targets && element?.closest(targets)) || null;
     };
 
+    // Site: whether the pointer is on the figure in a [data-swarm-away] canvas. Measured, because text lies over the
+    // canvas and takes its events. The figure stands at the left, as wide as its height times the attribute's value.
+    const stepAside = () => {
+      const was = away;
+      const figure = pointer.inside && !over ? document.querySelector('[data-swarm-away]') : null;
+      away = false;
+      if (figure) {
+        const box = figure.getBoundingClientRect();
+        const right = Math.min(box.right, box.left + box.height * Number(figure.dataset.swarmAway));
+        away = pointer.x >= box.left && pointer.x <= right && pointer.y >= box.top && pointer.y <= box.bottom;
+      }
+      // Comes back where the pointer is now, instead of rushing over from where it vanished.
+      if (was && !away && pointer.inside && presence < 0.05) {
+        anchor.x = anchor.lastX = pointer.x;
+        anchor.y = anchor.lastY = pointer.y;
+        place(introClock >= 0.1);
+      }
+    };
+
     const updateAnchor = (s, dt) => {
       const w = view.width;
       const h = view.height;
@@ -661,7 +681,7 @@ const SwarmCursor = ({
       if (pointer.inside) {
         anchor.x = pointer.x;
         anchor.y = pointer.y;
-        if (typing) goal = 0;
+        if (typing || away) goal = 0;
       } else if (s.idle === 'gather') {
         anchor.x = w * 0.5;
         anchor.y = h * 0.5;
@@ -824,7 +844,7 @@ const SwarmCursor = ({
       move(s, dt / 2, ease);
       draw();
       // Site: nothing to see, so no work until the pointer is back.
-      if (s.idle === 'hide' && (typing || !pointer.inside) && presence < 0.01) {
+      if (s.idle === 'hide' && (typing || away || !pointer.inside) && presence < 0.01) {
         last = 0;
         return;
       }
@@ -849,12 +869,21 @@ const SwarmCursor = ({
       pointer.x = x;
       pointer.y = y;
       pointer.inside = inside;
+      stepAside();
       wake();
+    };
+
+    // Site: scrolling can carry the portrait under a still pointer, or away from it.
+    const onScroll = () => {
+      const was = away;
+      stepAside();
+      if (away !== was) wake();
     };
 
     // Also fires when scrolling moves something new under a pointer that stands still.
     const onPointerOver = ({ target }) => {
       lookAt(target instanceof Element ? target : null);
+      stepAside();
       wake();
     };
 
@@ -923,6 +952,7 @@ const SwarmCursor = ({
     intersection.observe(container);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerover', onPointerOver, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('pointerup', onPointerUp, { passive: true });
     window.addEventListener('pointercancel', onPointerUp, { passive: true });
@@ -938,6 +968,7 @@ const SwarmCursor = ({
       intersection.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerover', onPointerOver);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);

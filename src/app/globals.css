@@ -199,15 +199,28 @@
   rotate: 0deg;
   scale: 1.06;
 }
-.hand button {
+.hand a {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   border-radius: 1rem;
   background: var(--raised);
   box-shadow:
     0 0 0 1px var(--line),
     0 0.75rem 2rem rgb(0 0 0 / 0.22);
+}
+.hand img {
+  border-radius: inherit;
+}
+/* A chosen card straightens and moves inward. This keeps the edge it left behind part of it, so it never slips out from
+   under the pointer that chose it. */
+@media (hover: hover) {
+  .hand li[data-active="true"] a::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(min(var(--from-middle), 0) * 3.25rem);
+    right: calc(max(var(--from-middle), 0) * -3.25rem);
+  }
 }
 
 /* ---------- Motion ----------
@@ -683,7 +696,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Every card in the hand floats at its own moment. */
-  .hand button {
+  .hand a {
     animation: float 6s calc(var(--card) * -1.7s) ease-in-out infinite;
   }
   .glint {
@@ -696,7 +709,7 @@
     animation: nod 2.8s ease-in-out infinite;
   }
 }
-[data-away] :is(.hand button, .glint, .nod) {
+[data-away] :is(.hand a, .glint, .nod) {
   animation-play-state: paused;
 }
 @keyframes float {

@@ -26,8 +26,8 @@ const en = {
   },
   footer: "Abdi Guna Setiawan, Medan",
   hero: {
-    headline: "I’m Abdi, a front‑end developer who makes fast, interactive websites",
-    text: "Information Systems student in Medan, Indonesia, working mostly in React and Next.js.",
+    headline: "Hi, I’m Abdi, a front‑end developer",
+    text: "Have an idea you’d like to bring to life? Let’s build it together.",
     work: "See my work",
     contact: "Get in touch",
     portrait: "Portrait of Abdi Guna Setiawan",
@@ -36,7 +36,7 @@ const en = {
   links: { details: "Details", demo: "Visit site", download: "Download", source: "View code" },
   about: {
     title: "About",
-    text: "I learned to program on my own, and I’m still studying: Information Systems, in Medan. I care most about the part people touch. Pages should load fast, respond to every tap and make sense on the first visit. I’m always open to building something new with other people.",
+    text: "I’m Abdi, and I live in Binjai, Indonesia. I like technology and AI, and I’m always curious about new things to try.",
     tools: "What I build with",
   },
   history: { title: "Experience" },

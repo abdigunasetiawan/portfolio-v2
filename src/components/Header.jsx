@@ -92,6 +92,47 @@ function MenuIcon() {
   );
 }
 
+/** The links on wide screens. One soft pill sits behind the hovered link and slides along to the next. */
+function MainLinks() {
+  const { text, to } = useLanguage();
+  const pill = useRef(null);
+
+  function show(link) {
+    const { style, dataset } = pill.current;
+    // Coming from outside, it fades in on the spot instead of sliding over from the last link.
+    style.transitionProperty = dataset.shown ? "translate, width, opacity" : "opacity";
+    style.width = `${link.offsetWidth}px`;
+    style.translate = `${link.offsetLeft}px`;
+    dataset.shown = "true";
+  }
+
+  function hide() {
+    delete pill.current.dataset.shown;
+  }
+
+  return (
+    <nav aria-label={text.header.nav} onPointerLeave={hide} className="relative flex max-lg:hidden">
+      <span
+        ref={pill}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-text/10 opacity-0 duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] data-shown:opacity-100 motion-reduce:duration-0"
+      />
+      {links.map((link) => (
+        <Link
+          key={link.href}
+          href={to(link.href)}
+          onPointerEnter={(event) => event.pointerType !== "touch" && show(event.currentTarget)}
+          onFocus={(event) => event.currentTarget.matches(":focus-visible") && show(event.currentTarget)}
+          onBlur={hide}
+          className="relative rounded-full px-4 py-2 text-muted transition-colors hover:text-text focus-visible:text-text"
+        >
+          {text.header[link.name]}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 export default function Header() {
   const { text, to } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -126,15 +167,7 @@ export default function Header() {
           <Logo className="size-5" />
           abdi.dev
         </Link>
-        <nav aria-label={text.header.nav} className="flex max-lg:hidden">
-          {links.map((link) => (
-            <Link key={link.href} href={to(link.href)} className="group px-4 py-2 text-muted transition-colors hover:text-text">
-              <span className="relative block after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 group-hover:after:scale-x-100 motion-reduce:after:transition-none">
-                {text.header[link.name]}
-              </span>
-            </Link>
-          ))}
-        </nav>
+        <MainLinks />
         <div className="flex items-center gap-1 justify-self-end">
           {/* The address is only known in the browser on pages that don't exist. */}
           <Suspense fallback={<LanguageLink path="/" />}>

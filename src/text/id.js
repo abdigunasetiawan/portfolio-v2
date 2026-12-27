@@ -25,8 +25,8 @@ const id = {
   },
   footer: "Abdi Guna Setiawan, Medan",
   hero: {
-    headline: "Saya Abdi, front‑end developer yang membuat website cepat dan interaktif",
-    text: "Mahasiswa Sistem Informasi di Medan yang paling sering memakai React dan Next.js.",
+    headline: "Halo, saya Abdi, front‑end developer",
+    text: "Punya ide yang ingin diwujudkan? Ayo kita buat bersama.",
     work: "Lihat karya saya",
     contact: "Hubungi saya",
     portrait: "Potret Abdi Guna Setiawan",
@@ -35,7 +35,7 @@ const id = {
   links: { details: "Detail", demo: "Buka situs", download: "Unduh", source: "Lihat kode" },
   about: {
     title: "Tentang",
-    text: "Saya belajar pemrograman secara mandiri, dan masih kuliah Sistem Informasi di Medan. Yang paling saya perhatikan adalah bagian yang disentuh orang. Halaman harus cepat terbuka, merespons setiap ketukan, dan langsung mudah dipahami. Saya selalu terbuka untuk membuat hal baru bersama orang lain.",
+    text: "Saya Abdi, tinggal di Binjai. Saya suka teknologi dan AI, dan selalu penasaran dengan hal baru yang bisa dicoba.",
     tools: "Yang saya pakai untuk membuatnya",
   },
   history: { title: "Riwayat" },

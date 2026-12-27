@@ -1,6 +1,7 @@
 "use client";
 
 import { clamp, inkFor, mix, noise, patch, standing } from "./drawing";
+import { PORTRAIT_RATIO } from "./portraitSource";
 import { usePortraitCanvas } from "./usePortraitCanvas";
 
 /** Photo colour, a little richer, and kept readable against the page. */
@@ -20,6 +21,25 @@ function wholeness(across, down) {
   return 1 - smooth(clamp((down - edge + 0.24) / 0.24, 0, 1));
 }
 
+const brightness = ([r, g, b]) => (r * 0.3 + g * 0.59 + b * 0.11) / 255;
+
+/** How surely a patch is hair, 0 to 1: the dark part of the photo above the brows and down the far temple. */
+function hairiness(rgb, across, down) {
+  if (down > 0.236 && (across < 0.593 || down > 0.316)) return 0;
+  const light = brightness(rgb);
+  return 1 - smooth(clamp((light - 0.2) / 0.12, 0, 1));
+}
+
+/** Ink for hair on a dark page: a lit rim around a dark inside. Sown evenly, black hair looked like a flat cap. */
+function hairInk(src, box, x, y, rgb, across) {
+  const reach = box.w * 0.04;
+  const rim = smooth(clamp((1 - patch(src, box, x - reach, y - reach, reach * 2, reach * 2).a) / 0.5, 0, 1));
+  // The light comes from the left, as it does on the face.
+  const lit = clamp(1.75 - across * 2.27, 0.3, 1);
+  const shine = clamp((brightness(rgb) - 0.062) / 0.14, 0, 1);
+  return 0.1 + 0.52 * rim * lit + 0.22 * shine;
+}
+
 function sow({ w, box, src, dark }) {
   const grains = [];
   const cell = Math.max(1.5, box.w / 300);
@@ -31,7 +51,9 @@ function sow({ w, box, src, dark }) {
       const down = (y - box.y) / box.h;
       // The dark shirt would all but vanish on a dark page and leave the head hanging, so it gets extra grains.
       const body = dark ? 0.2 * smooth(clamp((down - 0.7) / 0.12, 0, 1)) : 0;
-      if (noise(x, y) > inkFor(l, dark) ** 1.15 + body) continue;
+      const hair = dark ? hairiness(rgb, across, down) : 0;
+      const ink = hair ? mix(inkFor(l, dark), hairInk(src, box, x, y, rgb, across), hair) : inkFor(l, dark);
+      if (noise(x, y) > ink ** 1.15 + body) continue;
       const whole = wholeness(across, down);
       if (noise(x + 9, y + 4) > whole) continue;
       // From mid-face to the far shoulder grains come loose and trail off to the right; along the bottom they fall.
@@ -190,5 +212,6 @@ const grains = { draw, pointer: true, place: (w, h) => ({ ...standing(0)(w, h), 
 /** The portrait as loose grains: always gently adrift, grey at rest, in the photo's own colours around the pointer. */
 export default function GrainPortrait({ className, label = "Portrait of Abdi Guna Setiawan" }) {
   const ref = usePortraitCanvas(grains);
-  return <canvas ref={ref} role="img" aria-label={label} className={`block ${className}`} />;
+  // The cursor's swarm steps aside over the figure: two answers to one pointer muddied the face.
+  return <canvas ref={ref} data-swarm-away={PORTRAIT_RATIO} role="img" aria-label={label} className={`block ${className}`} />;
 }
