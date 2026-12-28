@@ -25,13 +25,15 @@ export const projects = [
     featured: true,
   },
   {
-    slug: "skin-expert",
-    name: "Skin Expert",
-    kind: "Group project, Expert Systems course",
+    slug: "ampfix",
+    name: "AmpFix",
+    kind: "Command-line tool for Windows",
     summary:
-      "Enter your symptoms and get a prediction of the likely skin condition, worked out with Naive Bayes classification. Full stack, with accounts and a database behind it.",
-    stack: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "React", "Next.js", "Clerk", "Prisma", "PostgreSQL", "Neon"],
-    demo: "https://sistem-pakar-estetika-kulit.vercel.app/",
+      "Finds out why Apache or MySQL won’t start in XAMPP, then walks you through the fix. It runs from a single PowerShell command, in Indonesian or English.",
+    stack: ["Go", "Astro", "TypeScript"],
+    source: "https://github.com/abdigunasetiawan/ampfix",
+    demo: "https://ampfix.vercel.app/",
+    download: "https://github.com/abdigunasetiawan/ampfix/releases/latest",
     featured: true,
   },
   {
@@ -55,6 +57,15 @@ export const projects = [
     source: "https://github.com/abdigunasetiawan/falling-words",
     demo: "https://falling-words-abdi.vercel.app/",
     featured: true,
+  },
+  {
+    slug: "skin-expert",
+    name: "Skin Expert",
+    kind: "Group project, Expert Systems course",
+    summary:
+      "Enter your symptoms and get a prediction of the likely skin condition, worked out with Naive Bayes classification. Full stack, with accounts and a database behind it.",
+    stack: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "React", "Next.js", "Clerk", "Prisma", "PostgreSQL", "Neon"],
+    demo: "https://sistem-pakar-estetika-kulit.vercel.app/",
   },
   {
     slug: "magazza-gift",

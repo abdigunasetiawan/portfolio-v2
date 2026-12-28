@@ -101,6 +101,11 @@ const id = {
       kind: "Proyek magang, CV. Infotek Andalas Metrodata",
       summary: "Portal pajak Kota Binjai, tempat warga bisa memeriksa pembayaran Pajak Bumi dan Bangunan. Saya mengembangkan dan merawatnya selama magang.",
     },
+    ampfix: {
+      kind: "Alat command line untuk Windows",
+      summary:
+        "Mencari penyebab Apache atau MySQL gagal menyala di XAMPP, lalu memandu perbaikannya. Dijalankan dengan satu perintah PowerShell, dalam bahasa Indonesia atau Inggris.",
+    },
     "skin-expert": {
       kind: "Proyek kelompok, mata kuliah Sistem Pakar",
       summary:

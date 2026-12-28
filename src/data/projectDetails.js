@@ -37,6 +37,25 @@ const details = {
       ],
     },
   },
+  ampfix: {
+    year: 2026,
+    points: {
+      en: [
+        ["Check first", "It looks at Apache, MySQL, PHP and the XAMPP settings, and can do so without changing anything."],
+        ["Fixes you agree to", "It lists what it would change, and only goes ahead once you confirm."],
+        ["A way back", "Settings are backed up before they change, and the menu can restore them."],
+        ["Rescuing a database", "When MariaDB won’t start, it works on a copy of the data and tries to export it to an SQL file."],
+        ["Open source", "The code is on GitHub under the GPL-3.0 license."],
+      ],
+      id: [
+        ["Periksa dulu", "AmpFix memeriksa Apache, MySQL, PHP, dan pengaturan XAMPP, dan bisa melakukannya tanpa mengubah apa pun."],
+        ["Perbaikan atas persetujuan", "Daftar perubahannya ditampilkan dulu, dan baru dijalankan setelah Anda setuju."],
+        ["Bisa dikembalikan", "Pengaturan dicadangkan sebelum diubah, dan bisa dipulihkan lewat menu."],
+        ["Menyelamatkan database", "Saat MariaDB gagal menyala, AmpFix bekerja pada salinan datanya dan mencoba mengekspornya ke file SQL."],
+        ["Open source", "Kodenya ada di GitHub dengan lisensi GPL-3.0."],
+      ],
+    },
+  },
   "skin-expert": {
     points: {
       en: [
