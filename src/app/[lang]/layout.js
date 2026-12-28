@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import InlineScript from "@/components/InlineScript";
 import { LanguageProvider } from "@/components/Language";
 import RestOffscreen from "@/components/RestOffscreen";
+import SmoothScroll from "@/components/SmoothScroll";
 import ThemeScript from "@/components/ThemeScript";
 import { site, socials } from "@/data/site";
 import { languages } from "@/text";
@@ -69,6 +70,7 @@ export default async function RootLayout({ children }) {
         </LanguageProvider>
         <Suspense fallback={null}>
           <RestOffscreen />
+          <SmoothScroll />
         </Suspense>
         <Cursor />
         <InlineScript code={scrollScript} />
